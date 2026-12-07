@@ -1,0 +1,129 @@
+/* ============================================================
+   NORTHLOOM — shared logic
+   Cart · Currency · Scroll-reveal · Marquee · 360 viewer · WhatsApp
+   ============================================================ */
+const CUR_KEY="nl_currency", CART_KEY="nl_cart", REF_KEY="nl_ref";
+
+/* ---------- Currency ---------- */
+function getCurrency(){return localStorage.getItem(CUR_KEY)||STORE.baseCurrency;}
+function setCurrency(c){localStorage.setItem(CUR_KEY,c);location.reload();}
+function money(usd){const c=getCurrency();return STORE.symbols[c]+(usd*(STORE.rates[c]||1)).toFixed(usd%1===0?0:2);}
+function thumbInner(p){
+  if(p && p.image && (p.image.indexOf("/")>-1 || p.image.indexOf("http")>-1))
+    return `<img src="${p.image}" alt="${p.name}" style="max-width:82%;max-height:82%;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.12))">`;
+  return `<span class="emoji">${p?p.image:""}</span>`;
+}
+function moneyWS(usd){const c=getCurrency();return STORE.symbols[c]+(usd*(STORE.rates[c]||1)).toFixed(usd%1===0?0:2)+" /pc";}
+
+/* ---------- Cart ---------- */
+function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[];}catch{return[];}}
+function saveCart(c){localStorage.setItem(CART_KEY,JSON.stringify(c));}
+function cartCount(){return getCart().reduce((n,i)=>n+i.qty,0);}
+function addToCart(item){
+  const cart=getCart();
+  const key=item.id+"|"+(item.size||"")+"|"+(item.color||"")+"|"+(item.mode||"retail");
+  const f=cart.find(i=>i.key===key);
+  if(f)f.qty+=item.qty||1; else cart.push({...item,key,qty:item.qty||1});
+  saveCart(cart);renderCartCount();toast("Added to cart ✓");
+}
+function changeQty(key,d){
+  const cart=getCart();const it=cart.find(i=>i.key===key);if(!it)return;
+  it.qty+=d; if(it.qty<=0)cart.splice(cart.indexOf(it),1);
+  saveCart(cart);if(typeof renderCart==="function")renderCart();renderCartCount();
+}
+function removeItem(key){saveCart(getCart().filter(i=>i.key!==key));if(typeof renderCart==="function")renderCart();renderCartCount();}
+function cartSubtotal(){return getCart().reduce((s,i)=>s+i.price*i.qty,0);}
+function renderCartCount(){const el=document.getElementById("cartCount");if(el){const n=cartCount();el.style.display=n?"grid":"none";el.textContent=n;}}
+
+/* ---------- Toast ---------- */
+function toast(msg){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t);}t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1700);}
+
+/* ---------- Header / Footer ---------- */
+function injectHeader(){
+  const el=document.getElementById("siteHeader");if(!el)return;
+  el.innerHTML=`<div class="container nav">
+    <a href="index.html" class="logo">NORTH<span>LOOM</span></a>
+    <nav class="nav-links">
+      <a href="products.html">Shop</a>
+      <a href="wholesale.html">Wholesale</a>
+      <a href="reseller.html">Sell With Us</a>
+      <a href="request.html">Request Item</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="spacer"></div>
+    <select class="curr-select" onchange="setCurrency(this.value)" title="Currency">
+      ${Object.keys(STORE.rates).map(c=>`<option value="${c}" ${c===getCurrency()?"selected":""}>${c} (${STORE.symbols[c]})</option>`).join("")}
+    </select>
+    <a class="icon-btn" href="cart.html" title="Cart">🛒 <span id="cartCount" class="cart-count" style="display:none">0</span></a>
+  </div>`;
+}
+function injectFooter(){
+  const el=document.getElementById("siteFooter");if(!el)return;
+  el.innerHTML=`<div class="container"><div class="foot-grid">
+    <div><div class="logo" style="color:#fff">NORTH<span style="color:var(--brand)">LOOM</span></div>
+      <p style="margin:12px 0;max-width:300px;font-size:14px">${STORE.tagline}. Made in Pakistan, shipped worldwide.</p>
+      <p style="font-size:14px">✉️ ${STORE.email}<br>💬 <a href="${STORE.waLink()}" target="_blank">WhatsApp: +${STORE.whatsapp}</a></p></div>
+    <div><h4>Shop</h4><a href="products.html">All Products</a><a href="wholesale.html">Wholesale / Bulk</a><a href="products.html">T-Shirts</a><a href="products.html">Trousers</a></div>
+    <div><h4>Partner</h4><a href="reseller.html">Sell With Us</a><a href="request.html">Request an Item</a><a href="about.html">Size Guide</a><a href="about.html">FAQ</a></div>
+    <div><h4>Company</h4><a href="about.html">About Us</a><a href="about.html">Shipping</a><a href="about.html">Returns</a><a href="about.html">Contact</a></div>
+  </div>
+  <div class="foot-bottom">© ${new Date().getFullYear()} NORTHLOOM. All rights reserved. Worldwide shipping from Pakistan.</div></div>`;
+}
+
+/* ---------- WhatsApp order ---------- */
+function waOrderText(){
+  const cart=getCart();if(!cart.length)return "Hello NORTHLOOM, I'd like to place an order.";
+  let lines="*New Order — NORTHLOOM*%0A";
+  cart.forEach(i=>{lines+=`• ${i.qty}× ${i.name} (${i.mode==="wholesale"?"Wholesale":"Retail"}${i.color?", "+i.color:""}${i.size?", Size "+i.size:""}) — ${money(i.price*i.qty)}%0A`;});
+  lines+=`%0A*Total:* ${money(cartSubtotal())}%0A%0AName:%0APhone:%0AAddress:%0ACountry:`;
+  return lines;
+}
+function checkoutWhatsApp(){location.href=STORE.waLink()+"?text="+waOrderText();}
+
+/* ---------- Scroll reveal ---------- */
+function initReveal(){
+  const els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver"in window)){els.forEach(e=>e.classList.add("in"));return;}
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  els.forEach(e=>io.observe(e));
+}
+
+/* ---------- Marquee builder ---------- */
+function buildMarquee(){
+  const el=document.getElementById("marquee");if(!el)return;
+  const items=[...PRODUCTS,...PRODUCTS]; // duplicate for seamless loop
+  el.innerHTML=items.map(p=>`<div class="mq-item" style="background:${p.imageBg}">${p.image}<small>${p.name}</small></div>`).join("");
+}
+
+/* ---------- 360 viewer (drag to rotate) ---------- */
+function init360(){
+  const v=document.getElementById("viewer");if(!v)return;
+  const spin=v.querySelector(".spin");
+  const frames=window._FRAMES_||[];
+  let dragging=false,startX=0,frame=0,rot=0;
+  v.addEventListener("mousedown",e=>{dragging=true;startX=e.clientX;});
+  window.addEventListener("mouseup",()=>dragging=false);
+  window.addEventListener("mousemove",e=>{
+    if(!dragging)return;const dx=e.clientX-startX;startX=e.clientX;
+    if(frames.length){
+      frame=(frame+Math.round(dx/8))%frames.length; if(frame<0)frame+=frames.length;
+      spin.style.backgroundImage=`url(${frames[frame]})`;
+    }else{
+      rot+=dx*0.6; spin.style.transform=`rotateY(${rot}deg)`;
+    }
+  });
+  // touch
+  v.addEventListener("touchstart",e=>{dragging=true;startX=e.touches[0].clientX;});
+  v.addEventListener("touchend",()=>dragging=false);
+  v.addEventListener("touchmove",e=>{if(!dragging)return;const dx=e.touches[0].clientX-startX;startX=e.touches[0].clientX;rot+=dx*0.6;spin.style.transform=`rotateY(${rot}deg)`;});
+}
+
+/* ---------- Reseller referral ---------- */
+function getRef(){return localStorage.getItem(REF_KEY)||"";}
+function setRef(code){localStorage.setItem(REF_KEY,code);}
+function genRefCode(){return "NL"+Math.random().toString(36).slice(2,8).toUpperCase();}
+
+document.addEventListener("DOMContentLoaded",()=>{injectHeader();injectFooter();renderCartCount();initReveal();buildMarquee();init360();
+  // capture ?ref= from URL for reseller attribution
+  const r=new URLSearchParams(location.search).get("ref");if(r)setRef(r);
+});

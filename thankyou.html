@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you — NORTHLOOM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div id="siteHeader"></div></header>
+<section>
+  <div class="container" style="max-width:640px;text-align:center;padding:70px 0">
+    <div style="font-size:64px">🎉</div>
+    <h1>Thank you for your order!</h1>
+    <p style="color:var(--muted);font-size:17px">We've received your order and will email you tracking details once it ships from Pakistan.</p>
+    <div id="m" class="banner" style="margin:24px 0"></div>
+    <a class="btn" href="products.html">Continue shopping</a>
+  </div>
+</section>
+<footer class="site"><div id="siteFooter"></div></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const m = new URLSearchParams(location.search).get("m");
+  document.getElementById("m").innerHTML = m ? `Payment method: <b>${m}</b>` : "";
+</script>
+</body>
+</html>

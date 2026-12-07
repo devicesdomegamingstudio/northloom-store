@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request an Item — NORTHLOOM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div id="siteHeader"></div></header>
+<section>
+  <div class="container" style="max-width:720px">
+    <div class="sec-head"><div><h2>Request a Custom Item</h2><p>Can't find what you need? Tell us — we'll source or make it.</p></div></div>
+    <div class="notice">🔎 Whether it's a specific fabric, size, color, or a fully custom design, send us the details and we'll get back to you on WhatsApp.</div>
+    <div class="field"><label>What do you need?</label><textarea id="q" rows="4" placeholder="e.g. 100 cotton t-shirts, olive green, size L, with my logo printed"></textarea></div>
+    <div class="field row2">
+      <div><label>Name</label><input id="n" placeholder="Your name"></div>
+      <div><label>Quantity (if known)</label><input id="qty" placeholder="e.g. 50"></div>
+    </div>
+    <div class="field"><label>Contact (email or WhatsApp)</label><input id="c" placeholder="+92... or email"></div>
+    <button class="btn block" onclick="sendRequest()">📲 Send request on WhatsApp</button>
+  </div>
+</section>
+<footer class="site"><div id="siteFooter"></div></footer>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+  function sendRequest(){
+    const q=document.getElementById("q").value,n=document.getElementById("n").value,qty=document.getElementById("qty").value,c=document.getElementById("c").value;
+    if(!q){toast("Please describe what you need");return;}
+    const msg=`Item request:%0A${q}%0AName: ${n}%0AQty: ${qty}%0AContact: ${c}`;
+    location.href=STORE.waLink()+"?text="+msg;
+  }
+</script>
+</body>
+</html>

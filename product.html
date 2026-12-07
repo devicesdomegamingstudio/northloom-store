@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product — NORTHLOOM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div id="siteHeader"></div></header>
+<section><div class="container" id="pd"></div></section>
+<footer class="site"><div id="siteFooter"></div></footer>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+  const id=new URLSearchParams(location.search).get("id");
+  const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
+  let sel={size:p.sizes[1]||p.sizes[0],color:p.colors[0],qty:1,mode:"retail"};
+  window._FRAMES_=p.frames||[];
+  function priceNow(){return sel.mode==="wholesale"?p.wholesale:p.price;}
+  function draw(){
+    const unit=priceNow();
+    const viewer = p.video
+      ? `<video src="${p.video}" autoplay muted loop playsinline></video>`
+      : (p.frames&&p.frames.length
+          ? `<div class="spin" style="width:100%;height:100%;background:${p.imageBg} center/cover no-repeat;background-image:url(${p.frames[0]})"></div>`
+          : `<div class="spin" style="display:grid;place-items:center;width:100%;height:100%;background:${p.imageBg}">${thumbInner(p)}</div>`);
+    document.getElementById("pd").innerHTML=`
+      <div class="pd">
+        <div>
+          <div class="viewer" id="viewer">${viewer}
+            <div class="hint">🖱️ Drag to rotate (360°) ${p.frames&&p.frames.length?("· "+p.frames.length+" frames"):"(demo)"}</div>
+          </div>
+          ${p.frames&&p.frames.length?'<p style="color:var(--muted);font-size:13px">Real 360° frames loaded — drag the image to spin it.</p>':''}
+        </div>
+        <div>
+          <div class="card-cat">${p.category}</div>
+          <h1>${p.name}</h1>
+          <div class="rating">★ ${p.rating} <small>(${p.reviews}) reviews</small></div>
+          <div class="price">${money(unit)} <span class="ws">${sel.mode==="wholesale"?`Bulk (min ${p.minWholesale} pcs)`:`Wholesale from ${moneyWS(p.wholesale)}`}</span></div>
+          <p style="color:var(--muted)">${p.desc}</p>
+          <div class="mode-toggle">
+            <div class="opt ${sel.mode==='retail'?'active':''}" onclick="pick('mode','retail')">🛍️ Single / Retail</div>
+            <div class="opt ${sel.mode==='wholesale'?'active':''}" onclick="pick('mode','wholesale')">📦 Wholesale (min ${p.minWholesale})</div>
+          </div>
+          ${p.colorsImage?`<div style="margin:6px 0 6px"><div class="opt-label">Available colors (your real photos)</div><img src="${p.colorsImage}" style="width:100%;border-radius:12px;border:2px solid var(--ink)" alt="Available colors"></div>
+          <p style="color:var(--muted);font-size:13px;margin:6px 0 14px">Don't see the exact shade? Just write the color you want in your WhatsApp order and we'll match it. 💬</p>`:""}
+          <div class="opt-row"><div class="opt-label">Color</div><div class="opts" id="colors"></div></div>
+          <div class="opt-row"><div class="opt-label">Size</div><div class="opts" id="sizes"></div></div>
+          <div class="opt-row"><div class="opt-label">Quantity</div>
+            <div class="qty"><button onclick="chg(-1)">−</button><input id="qty" value="${sel.qty}" readonly><button onclick="chg(1)">+</button></div>
+            ${sel.mode==='wholesale'&&sel.qty<p.minWholesale?`<div style="color:var(--brand);font-size:13px;margin-top:6px">Min ${p.minWholesale} pcs for wholesale price</div>`:''}
+          </div>
+          <button class="btn block" onclick="buyNow()">Add to cart — ${money(unit*sel.qty)}</button>
+          <a class="btn ghost block" style="margin-top:10px" href="${STORE.waLink()}?text=${encodeURIComponent('Hi, I want to ask about: '+p.name)}" target="_blank">💬 Ask on WhatsApp</a>
+          <div class="specs" style="border-top:1px solid var(--line);margin-top:22px;padding-top:18px;color:var(--muted);font-size:14px">
+            ✈️ Ships worldwide from Pakistan (5–12 days)<br>🔁 30-day returns &nbsp;|&nbsp; 💬 Custom printing & wholesale available
+          </div>
+        </div>
+      </div>`;
+    document.getElementById("colors").innerHTML=p.colors.map(c=>`<button class="opt ${c===sel.color?'active':''}" onclick="pick('color','${c}')">${c}</button>`).join("");
+    document.getElementById("sizes").innerHTML=p.sizes.map(s=>`<button class="opt ${s===sel.size?'active':''}" onclick="pick('size','${s}')">${s}</button>`).join("");
+    init360();
+  }
+  function pick(k,v){if(k==='mode'&&v==='wholesale'&&sel.qty<p.minWholesale)sel.qty=p.minWholesale;sel[k]=v;draw();}
+  function chg(d){sel.qty=Math.max(1,sel.qty+d);draw();}
+  function buyNow(){addToCart({id:p.id,name:p.name,price:priceNow(),image:p.image,imageBg:p.imageBg,size:sel.size,color:sel.color,qty:sel.qty,mode:sel.mode});location.href="cart.html";}
+  draw();
+</script>
+</body>
+</html>

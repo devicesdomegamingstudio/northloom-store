@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale — NORTHLOOM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div id="siteHeader"></div></header>
+<section style="background:var(--dark);color:#fff">
+  <div class="container">
+    <h1 style="font-size:44px;margin:0">Wholesale & Bulk Orders</h1>
+    <p style="color:#c9c9d2;font-size:18px;max-width:560px">Buy in bulk at wholesale prices. Same premium quality, lower per-piece cost. Perfect for retailers, brands and events.</p>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <div class="sec-head"><div><h2>Wholesale Prices</h2><p>Min ${STORE.wholesaleMin} pieces per style · retail vs bulk</p></div></div>
+    <div class="grid" id="wsGrid"></div>
+    <div class="banner" style="margin-top:26px">
+      <h3 style="margin:0 0 8px">📦 Need a custom bulk order?</h3>
+      <p style="color:var(--muted);margin:0 0 14px">Private label, custom colors, screen/DTG printing — tell us your quantity and we'll quote.</p>
+      <a class="btn" href="${STORE.waLink()}?text=${encodeURIComponent('Hi, I need a wholesale quote. Quantity: ___ Style: ___')}" target="_blank">💬 Get a quote on WhatsApp</a>
+    </div>
+  </div>
+</section>
+<footer class="site"><div id="siteFooter"></div></footer>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+  document.getElementById("wsGrid").innerHTML=PRODUCTS.map(p=>`
+    <div class="card">
+      <div class="thumb" style="background:${p.imageBg}">${thumbInner(p)}</div>
+      <div class="card-body">
+        <div class="card-cat">${p.category}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="price">${money(p.wholesale)} <s>${money(p.price)}</s><span class="ws">per pc · min ${p.minWholesale}</span></div>
+        <a class="btn" href="product.html?id=${p.id}">View & choose qty</a>
+      </div>
+    </div>`).join("");
+</script>
+</body>
+</html>
