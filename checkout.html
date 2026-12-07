@@ -11,13 +11,13 @@
 
 <section>
   <div class="container">
-    <div class="section-head"><div><h2>Checkout</h2><p>Worldwide delivery from Pakistan</p></div></div>
+    <div class="section-head"><div><h2>Checkout</h2><p>International orders from the UAE</p></div></div>
 
     <div id="emptyMsg"></div>
     <div style="display:grid;grid-template-columns:1.5fr .9fr;gap:34px;align-items:start" id="layout">
 
       <form id="coForm" onsubmit="placeOrder(event)">
-        <div class="notice">🌍 <b>International customers:</b> Enter your address exactly as it should appear on the courier label. We ship via DHL / FedEx / Pakistan Post with tracking.</div>
+        <div class="notice">🌍 <b>International customers:</b> Enter your address exactly as it should appear on the courier label. Contact us for shipping options and costs.</div>
 
         <h3>Contact</h3>
         <div class="field"><label>Full name</label><input required name="name" placeholder="John Smith"></div>
@@ -62,8 +62,8 @@
 
 <footer class="site"><div id="siteFooter"></div></footer>
 
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 <script>
   let method = "Stripe / Card";
   function pickPay(el, m){ method=m; document.querySelectorAll(".pay").forEach(p=>p.classList.remove("active")); el.classList.add("active"); }
