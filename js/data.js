@@ -13,7 +13,7 @@ const STORE = {
   tagline: "Premium Apparel & Lifestyle, Shipped Worldwide",
   email: "hello@northloom.com",
   whatsapp: "923006114899",
-  phone: "+971547580781",
+  whatsappSecond: "971547580781",
   waLink: function(){ return "https://wa.me/" + this.whatsapp; },
   baseCurrency: "USD",
   rates: { USD:1, GBP:0.79, EUR:0.92, AED:3.67, PKR:278 },

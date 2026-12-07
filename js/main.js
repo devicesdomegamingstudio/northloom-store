@@ -62,7 +62,7 @@ function injectFooter(){
   el.innerHTML=`<div class="container"><div class="foot-grid">
     <div><div class="logo" style="color:#fff">NORTH<span style="color:var(--brand)">LOOM</span></div>
       <p style="margin:12px 0;max-width:300px;font-size:14px">${STORE.tagline}. Based in the UAE, reaching wardrobes worldwide.</p>
-      <p style="font-size:14px">✉️ ${STORE.email}<br>💬 <a href="${STORE.waLink()}" target="_blank">WhatsApp: +${STORE.whatsapp}</a><br>☎ <a href="tel:${STORE.phone}">Call: ${STORE.phone}</a></p></div>
+      <p style="font-size:14px">✉️ ${STORE.email}<br>💬 <a href="${STORE.waLink()}" target="_blank">WhatsApp: +${STORE.whatsapp}</a><br>💬 <a href="https://wa.me/${STORE.whatsappSecond}" target="_blank" rel="noopener">WhatsApp: +${STORE.whatsappSecond}</a></p></div>
     <div><h4>Shop</h4><a href="products.html">All Products</a><a href="wholesale.html">Wholesale / Bulk</a><a href="products.html">T-Shirts</a><a href="products.html">Trousers</a></div>
     <div><h4>Partner</h4><a href="reseller.html">Sell With Us</a><a href="request.html">Request an Item</a><a href="about.html">Size Guide</a><a href="about.html">FAQ</a></div>
     <div><h4>Company</h4><a href="about.html">About Us</a><a href="about.html">Shipping</a><a href="about.html">Returns</a><a href="about.html">Contact</a></div>

@@ -5,7 +5,8 @@ This archive contains the current store files as of 7 December 2026. Extract it 
 ## Owner's direction
 - A colorful, attention-grabbing, animated clothing store based in the UAE, aimed at customers internationally, including Africa, America and Europe.
 - The owner will provide actual product photographs later and wants AI model imagery and 360-degree product views. Accurate 360-degree views require appropriate images from multiple angles; the current site does not generate these automatically.
-- WhatsApp: +92 300 611 4899. Call: +971 54 758 0781. These are configured in `js/data.js`.
+- WhatsApp: +92 300 611 4899 and +971 54 758 0781. Both numbers are for WhatsApp, not calling. These are configured in `js/data.js`.
+- Future categories shown as coming soon: makeup, jewelry, electronics, gadgets, shoes and skincare. Clothing remains the main focus.
 - The owner wants the site publicly live; this archive is a static website, not a deployed site. The prior Arena preview is temporary. Hosting, domain and payment/order arrangements still need to be verified and configured.
 
 ## Files and limitations
