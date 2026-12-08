@@ -28,7 +28,9 @@ function addToCart(item){
 }
 function changeQty(key,d){
   const cart=getCart();const it=cart.find(i=>i.key===key);if(!it)return;
-  it.qty+=d; if(it.qty<=0)cart.splice(cart.indexOf(it),1);
+  const min=it.mode==="wholesale"?(PRODUCTS.find(p=>p.id===it.id)?.minWholesale||STORE.wholesaleMin):1;
+  if(it.qty+d<min){toast(`Minimum ${min} pieces for wholesale. Use Remove to delete.`);return;}
+  it.qty+=d;
   saveCart(cart);if(typeof renderCart==="function")renderCart();renderCartCount();
 }
 function removeItem(key){saveCart(getCart().filter(i=>i.key!==key));if(typeof renderCart==="function")renderCart();renderCartCount();}
@@ -78,7 +80,7 @@ function waOrderText(){
   lines+=`%0A*Total:* ${money(cartSubtotal())}%0A%0AName:%0APhone:%0AAddress:%0ACountry:`;
   return lines;
 }
-function checkoutWhatsApp(){location.href=STORE.waLink()+"?text="+waOrderText();}
+function checkoutWhatsApp(){if(getCart().some(i=>i.mode==="wholesale" && i.qty<(PRODUCTS.find(p=>p.id===i.id)?.minWholesale||STORE.wholesaleMin))){toast("Wholesale orders require at least 10 pieces per item");return;}location.href=STORE.waLink()+"?text="+waOrderText();}
 
 /* ---------- Scroll reveal ---------- */
 function initReveal(){
@@ -100,6 +102,7 @@ function init360(){
   const v=document.getElementById("viewer");if(!v)return;
   const spin=v.querySelector(".spin");
   const frames=window._FRAMES_||[];
+  if(!frames.length) return;
   let dragging=false,startX=0,frame=0,rot=0;
   v.addEventListener("mousedown",e=>{dragging=true;startX=e.clientX;});
   window.addEventListener("mouseup",()=>dragging=false);

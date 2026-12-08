@@ -19,7 +19,7 @@
 </section>
 
 <footer class="site"><div id="siteFooter"></div></footer>
-<script src="js/data.js?v=3"></script><script src="js/main.js?v=3"></script>
+<script src="js/data.js?v=9"></script><script src="js/main.js?v=5"></script>
 <script>
   const cats=["All",...new Set(PRODUCTS.map(p=>p.category))];
   let active="All";
@@ -33,7 +33,7 @@
         <div class="card-body">
           <div class="card-cat">${p.category}</div>
           <div class="card-name">${p.name}</div>
-          <div class="rating">★ ${p.rating} <small>(${p.reviews})</small></div>
+          ${p.rating?`<div class="rating">★ ${p.rating} <small>(${p.reviews})</small></div>`:""}
           <div class="price">${money(p.price)}${p.oldPrice?`<s>${money(p.oldPrice)}</s>`:""}<span class="ws">Wholesale from ${moneyWS(p.wholesale)}</span></div>
           <a class="btn" href="product.html?id=${p.id}">View product</a>
         </div>
