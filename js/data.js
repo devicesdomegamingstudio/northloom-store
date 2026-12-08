@@ -66,5 +66,15 @@ const PRODUCTS = [
     image:"assets/img/uspolo-model-f1.png", imageBg:"#eef0f4",
     frames:["assets/img/uspolo-model-f1.png","assets/img/uspolo-model-f2.png","assets/img/uspolo-model-f3.png"],
     video:"", stock:3010, brandNote:"US Polo", colorsImage:"assets/img/uspolo-colors.jpg"
+  },
+  {
+    id:"mens-swimming-shorts-hm", shopCategories:["mens-swim-shorts"], group:"Apparel", category:"Swimming Shorts",
+    name:"Men’s Swimming Shorts", price:13/3.67, wholesale:8/3.67, minWholesale:10,
+    rating:null, reviews:0, badge:"Bulk Available", stock:3120, brandNote:"H&M",
+    colors:["Palm print","Green floral","Pink and green swirl","Other design — confirm on WhatsApp"], sizes:["S","M","L","XL"],
+    desc:"Men’s swimming shorts. Brand as supplied: H&M. Stock: 3,120 pieces, 20 colours/designs. Please confirm your chosen design and availability on WhatsApp.",
+    image:"assets/img/swim-palm-clear.jpg", imageBg:"#f4eee6", cardImage:"assets/img/swim-palm-model.jpg", aiModel:"assets/img/swim-palm-model.jpg",
+    gallery:[{label:"Palm print",src:"assets/img/swim-palm-clear.jpg",original:"assets/img/swim-palm-original.jpg"},{label:"Green floral",src:"assets/img/swim-green-clear.jpg",original:"assets/img/swim-green-original.jpg"},{label:"Pink and green swirl",src:"assets/img/swim-pink-clear.jpg",original:"assets/img/swim-pink-original.jpg"},{label:"Assorted designs",src:"assets/img/swim-assortment-clear.jpg",original:"assets/img/swim-assortment-original.jpg"}],
+    aiViews:[{label:"Front · original photo",src:"assets/img/swim-palm-original.jpg"},{label:"Side · AI illustration",src:"assets/img/swim-palm-side-ai.jpg"},{label:"Back · AI illustration",src:"assets/img/swim-palm-back-ai.jpg"}], frames:[], video:""
   }
 ];
