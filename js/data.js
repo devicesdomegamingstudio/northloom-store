@@ -96,5 +96,16 @@ const PRODUCTS = [
     image:"assets/img/viessmann-long-studio.jpg", mainImage:"assets/img/viessmann-long-model.jpg", originalImage:"assets/img/viessmann-long-original.jpg", photoNote:"AI-enhanced and background edited; details may differ. See the original for accuracy.", imageBg:"#f3f1ef",
     cardImage:"assets/img/viessmann-long-model.jpg", aiModel:"assets/img/viessmann-long-model.jpg",
     aiViews:[{label:"Front · AI-enhanced",src:"assets/img/viessmann-long-studio.jpg"},{label:"Side · AI illustration",src:"assets/img/viessmann-long-side-fixed.jpg"},{label:"Back · AI illustration",src:"assets/img/viessmann-long-back-ai.jpg"}], frames:[], video:""
+  },
+  {
+    id:"livergy-half-sleeve-polo", shopCategories:["mens-polo","mens-short-polo"], group:"Apparel", category:"Polo Shirts",
+    name:"Men’s Half Sleeve Polo", price:13/3.67, wholesale:8/3.67, minWholesale:10,
+    rating:null, reviews:0, badge:"Bulk Available", stock:596, brandNote:"Livergy",
+    colors:["Blue","Yellow"], sizes:["S","M","L","XL"], desc:"Men’s half sleeve polo. Brand as supplied: Livergy. Stock: 596 pieces, two colours. Confirm size and colour availability on WhatsApp.",
+    image:"assets/img/livergy/blue-studio.jpg", imageBg:"#f3f1ec", cardImage:"assets/img/livergy/blue-model.jpg", mainImage:"assets/img/livergy/blue-model.jpg",
+    mainImages:{Blue:"assets/img/livergy/blue-model.jpg", Yellow:"assets/img/livergy/yellow-model.jpg"},
+    galleryNote:"AI-enhanced product images may differ from the originals. Blue shirt was partly covered in the original photo.",
+    gallery:[{label:"Blue · AI-enhanced",src:"assets/img/livergy/blue-studio.jpg",original:"assets/img/livergy/blue-original.jpg"},{label:"Yellow · AI-enhanced",src:"assets/img/livergy/yellow-studio.jpg",original:"assets/img/livergy/yellow-original.jpg"},{label:"Blue collar · original",src:"assets/img/livergy/blue-collar-clear.jpg",original:"assets/img/livergy/blue-collar-original.jpg"}],
+    aiViewsByColor:{Blue:[{label:"Blue front · AI-enhanced",src:"assets/img/livergy/blue-studio.jpg"},{label:"Blue side · AI illustration",src:"assets/img/livergy/blue-side-ai.jpg"},{label:"Blue back · AI illustration",src:"assets/img/livergy/blue-back-ai.jpg"}],Yellow:[{label:"Yellow front · AI-enhanced",src:"assets/img/livergy/yellow-studio.jpg"},{label:"Yellow side · AI illustration",src:"assets/img/livergy/yellow-side-ai.jpg"},{label:"Yellow back · AI illustration",src:"assets/img/livergy/yellow-back-ai.jpg"}]}, frames:[], video:""
   }
 ];
