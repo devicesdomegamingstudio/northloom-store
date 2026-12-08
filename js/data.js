@@ -95,6 +95,6 @@ const PRODUCTS = [
     desc:"Men’s full sleeve T-shirt. Brand as supplied: Viessman. Stock: 1,045 pieces; one colour available.",
     image:"assets/img/viessmann-long-studio.jpg", mainImage:"assets/img/viessmann-long-model.jpg", originalImage:"assets/img/viessmann-long-original.jpg", photoNote:"AI-enhanced and background edited; details may differ. See the original for accuracy.", imageBg:"#f3f1ef",
     cardImage:"assets/img/viessmann-long-model.jpg", aiModel:"assets/img/viessmann-long-model.jpg",
-    aiViews:[{label:"Front · AI-enhanced",src:"assets/img/viessmann-long-studio.jpg"},{label:"Side · AI illustration",src:"assets/img/viessmann-long-side-ai.jpg"},{label:"Back · AI illustration",src:"assets/img/viessmann-long-back-ai.jpg"}], frames:[], video:""
+    aiViews:[{label:"Front · AI-enhanced",src:"assets/img/viessmann-long-studio.jpg"},{label:"Side · AI illustration",src:"assets/img/viessmann-long-side-fixed.jpg"},{label:"Back · AI illustration",src:"assets/img/viessmann-long-back-ai.jpg"}], frames:[], video:""
   }
 ];
