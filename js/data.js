@@ -108,8 +108,8 @@ const PRODUCTS = [
     id:"polo-uspolo-bulk", group:"Apparel", category:"Polo Shirts",
     name:"Men's Polo T-Shirt", price:4.09, wholesale:2.18, minWholesale:10,
     oldPrice:null, rating:4.7, reviews:3010, badge:"Bulk Deal",
-    colors:["Color 1","Color 2"], sizes:["S","M","L","XL","XXL"],
-    desc:"Classic fitted men's polo t-shirt, premium cotton blend. Bulk stock 3010 pcs. 2 colours, sizes S–XXL. Single piece also available.",
+    colors:["Color 1"], sizes:["S","M","L","XL","XXL"],
+    desc:"Classic fitted men's polo t-shirt, premium cotton blend. Bulk stock 3010 pcs. Sizes S–XXL. Single piece also available.",
     image:"assets/img/uspolo-model-f1.png", imageBg:"#eef0f4",
     frames:["assets/img/uspolo-model-f1.png","assets/img/uspolo-model-f2.png","assets/img/uspolo-model-f3.png"],
     video:"", stock:3010, brandNote:"US Polo", colorsImage:"assets/img/uspolo-colors.jpg"

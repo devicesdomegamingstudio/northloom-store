@@ -19,14 +19,14 @@
 </section>
 
 <footer class="site"><div id="siteFooter"></div></footer>
-<script src="js/data.js?v=9"></script><script src="js/main.js?v=5"></script>
+<script src="js/data.js?v=10"></script><script src="js/main.js?v=5"></script>
 <script>
   const cats=["All",...new Set(PRODUCTS.map(p=>p.category))];
   let active="All";
   document.getElementById("filters").innerHTML=cats.map(c=>`<button class="chip ${c==="All"?"active":""}" onclick="setCat('${c}')">${c}</button>`).join("");
   function setCat(c){active=c;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b.textContent===c));render();}
   function render(){
-    const list=active==="All"?PRODUCTS:PRODUCTS.filter(p=>p.category===active);
+    const list=active==="All"?PRODUCTS:PRODUCTS.filter(p=>p.category===active || (active==="T-Shirts" && p.category==="Polo Shirts"));
     document.getElementById("grid").innerHTML=list.map(p=>`
       <div class="card" id="${p.category.toLowerCase()}">
         <div class="thumb" style="background:${p.imageBg}">${p.badge?`<span class="badge">${p.badge}</span>`:""}${thumbInner(p)}</div>
