@@ -14,3 +14,10 @@ document.addEventListener('click', event => {
     spark.addEventListener('animationend', () => spark.remove());
   }
 });
+
+// Category links remain usable even when animation is paused.
+const track = document.getElementById('categoryTrack');
+if (track) {
+  const link = (c, i) => `<a class="category-pill category-color-${i % 5}" href="products.html?category=${encodeURIComponent(c.id)}"><span>✳</span> ${c.name} <b>↗</b></a>`;
+  track.innerHTML = SHOP_CATEGORIES.map(link).join('');
+}

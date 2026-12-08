@@ -21,3 +21,5 @@ This archive contains the current store files as of 7 December 2026. Extract it 
 - Preview locally with `python3 -m http.server 8000` in this directory.
 
 A pull request was previously opened at https://github.com/devicesdomegamingstudio/northloom-store/pull/1. Later local changes in this archive may not be included in that pull request.
+
+- Owner supplied clothing categories and canopy covers, listed in `SHOP_CATEGORIES` in `js/data.js`. Homepage has a moving category strip and shop has a category sidebar (horizontal on mobile). Empty categories say Coming Soon; assign products to matching `shopCategories` only when details are confirmed.

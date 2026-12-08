@@ -27,10 +27,27 @@ const STORE = {
 // A product priced "15 AED retail / 8 AED bulk" is stored as ~4.09 / ~2.18 USD,
 // so switching the store currency to AED displays exactly 15 / 8.
 
+// Categories supplied by the owner; products are assigned when their details are confirmed.
+const SHOP_CATEGORIES = [
+  {id:"mens-polo", name:"Men’s Polo T-Shirts"},
+  {id:"mens-swim-shorts", name:"Men’s Swimming Shorts"},
+  {id:"mens-short-sleeve", name:"Men’s Short-Sleeve T-Shirts"},
+  {id:"mens-long-sleeve", name:"Men’s Long-Sleeve T-Shirts"},
+  {id:"mens-long-collar", name:"Men’s Long-Sleeve Collared T-Shirts"},
+  {id:"mens-short-polo", name:"Men’s Short-Sleeve Polo Shirts"},
+  {id:"ladies-crop-tops", name:"Ladies’ Crop Tops"},
+  {id:"unisex-hoodies", name:"Unisex Hoodies"},
+  {id:"ladies-shirts", name:"Ladies’ Shirts"},
+  {id:"baby-boys-tshirts", name:"Baby Boys’ T-Shirts"},
+  {id:"mens-trousers", name:"Men’s Trousers"},
+  {id:"canopy-cover", name:"Canopy Covers"},
+  {id:"ladies-polo", name:"Ladies’ Polo Shirts"}
+];
+
 const PRODUCTS = [
   /* ---- REAL PRODUCT ADDED (bulk stock from owner) ---- */
   {
-    id:"polo-lacoste-bulk", group:"Apparel", category:"Polo Shirts",
+    id:"polo-lacoste-bulk", shopCategories:["mens-polo", "mens-short-polo"], group:"Apparel", category:"Polo Shirts",
     name:"Men's Striped Polo T-Shirt", price:19/3.67, wholesale:9/3.67, minWholesale:10,
     oldPrice:null, rating:null, reviews:0, badge:"Bulk Available",
     colors:["Striped — confirm color on WhatsApp"], sizes:["S","M","L","XL","XXL"],
@@ -41,7 +58,7 @@ const PRODUCTS = [
   },
   /* ---- REAL PRODUCT ADDED (bulk stock from owner) ---- */
   {
-    id:"polo-uspolo-bulk", group:"Apparel", category:"Polo Shirts",
+    id:"polo-uspolo-bulk", shopCategories:["mens-polo"], group:"Apparel", category:"Polo Shirts",
     name:"Men's Polo T-Shirt", price:4.09, wholesale:2.18, minWholesale:10,
     oldPrice:null, rating:4.7, reviews:3010, badge:"Bulk Deal",
     colors:["Color 1"], sizes:["S","M","L","XL","XXL"],
