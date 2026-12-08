@@ -12,7 +12,7 @@
 <header class="site"><div id="siteHeader"></div></header>
 <section><div class="container" id="pd"></div></section>
 <footer class="site"><div id="siteFooter"></div></footer>
-<script src="js/data.js?v=15"></script><script src="js/main.js?v=5"></script>
+<script src="js/data.js?v=16"></script><script src="js/main.js?v=5"></script>
 <script>
   const id=new URLSearchParams(location.search).get("id");
   const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
@@ -25,16 +25,16 @@
       ? `<video src="${p.video}" autoplay muted loop playsinline></video>`
       : (p.frames&&p.frames.length
           ? `<div class="spin" style="width:100%;height:100%;background:${p.imageBg} center/cover no-repeat;background-image:url(${p.frames[0]})"></div>`
-          : `<div class="spin" style="display:grid;place-items:center;width:100%;height:100%;background:${p.imageBg}">${thumbInner(p)}</div>`);
+          : `<div class="spin" style="display:grid;place-items:center;width:100%;height:100%;background:${p.imageBg}">${thumbInner(p.mainImage?{...p,image:p.mainImage}:p)}</div>`);
     document.getElementById("pd").innerHTML=`
       <div class="pd">
         <div>
           <div class="viewer ${!p.video && (p.frames?.length || (p.image && (p.image.includes("/") || p.image.startsWith("http")))) ? "has-zoom" : ""}" id="viewer">${viewer}
-            ${p.frames&&p.frames.length?`<div class="hint">🖱️ Drag to view · ${p.frames.length} frames</div>`:`<div class="hint">Product photo</div>`}
+            ${p.frames&&p.frames.length?`<div class="hint">🖱️ Drag to view · ${p.frames.length} frames</div>`:`<div class="hint">${p.mainImage?"AI model illustration":"Product photo"}</div>`}
           </div>
           ${p.frames&&p.frames.length?'<p style="color:var(--muted);font-size:13px">Drag to view the available frames.</p>':''}
           ${!p.video && (p.frames?.length || (p.image && (p.image.includes("/") || p.image.startsWith("http"))))?`<button type="button" class="zoom-toggle" id="zoomToggle" aria-pressed="false">🔍 Zoom image</button><p class="zoom-help">Move your cursor over the image to zoom. On touch screens, use the zoom button.</p>`:""}
-          ${p.originalImage?`<p style="font-size:13px">Lightly enhanced photo. <a href="${p.originalImage}" target="_blank" rel="noopener">View original photo ↗</a></p>`:""}
+          ${p.originalImage?`<div style="margin-top:20px"><strong>Straightened product photo</strong><img src="${p.image}" alt="Straightened product photo" style="display:block;width:100%;border-radius:12px;margin-top:8px"></div><p style="font-size:13px">Lightly enhanced photo. <a href="${p.originalImage}" target="_blank" rel="noopener">View original photo ↗</a></p>`:""}
           ${p.imageEdited?'<p style="color:var(--muted);font-size:13px">AI-enhanced image; see the original front photo below for the most accurate details.</p>':''}
           ${p.aiViews?`<div class="ai-views"><strong>Explore the product</strong><p>Front: original photo. Side and back: AI-generated estimates, not verified views. Colours, patterns and details may differ.</p><div class="ai-view-buttons">${p.aiViews.map((view,i)=>`<button type="button" onclick="showAiView(${i})" aria-pressed="${i===0}">${view.label}</button>`).join("")}</div><div id="aiViewDrag" class="ai-view-drag" aria-label="Drag left or right to change product view"><img id="aiViewImage" draggable="false" src="${p.aiViews[0].src}" alt="Original front product photo"><span class="ai-drag-hint">↔ Drag to explore views</span></div><p id="aiViewLabel">${p.aiViews[0].label}</p><p>Three separate views, not a continuous 360° spin. AI side and back are approximate.</p></div>`:""}
           ${p.gallery?`<div class="product-gallery"><strong>Available designs · select an image to zoom</strong><p>Photos have been lightly enhanced. Confirm the design and availability before ordering.</p><div class="gallery-buttons">${p.gallery.map((photo,i)=>`<button type="button" onclick="showGalleryPhoto(${i})"><img src="${photo.src}" alt="${photo.label}"><span>${photo.label}</span></button>`).join("")}</div><a id="galleryOriginal" href="${p.gallery[0].original}" target="_blank" rel="noopener">View original photo ↗</a></div>`:""}

@@ -83,8 +83,8 @@ const PRODUCTS = [
     rating:null, reviews:0, badge:"Bulk Available", stock:1382, brandNote:"Viessman",
     colors:["Black"], sizes:["S","M","L","XL","XXL"],
     desc:"Men’s half sleeve T-shirt. Brand as supplied: Viessman. Stock: 1,382 pieces; one colour available.",
-    image:"assets/img/viessmann-clear.jpg", originalImage:"assets/img/viessmann-original.jpg", imageBg:"#f3f1ef",
-    cardImage:"assets/img/viessmann-model.jpg", aiModel:"assets/img/viessmann-model.jpg",
+    image:"assets/img/viessmann-straight.jpg", mainImage:"assets/img/viessmann-model-final.jpg", originalImage:"assets/img/viessmann-original.jpg", imageBg:"#f3f1ef",
+    cardImage:"assets/img/viessmann-model-final.jpg", aiModel:"assets/img/viessmann-model-final.jpg",
     aiViews:[{label:"Front · original photo",src:"assets/img/viessmann-original.jpg"},{label:"Side · AI illustration",src:"assets/img/viessmann-side-ai.jpg"},{label:"Back · AI illustration",src:"assets/img/viessmann-back-ai.jpg"}], frames:[], video:""
   }
 ];
