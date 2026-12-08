@@ -76,5 +76,15 @@ const PRODUCTS = [
     image:"assets/img/swim-palm-clear.jpg", imageBg:"#f4eee6", cardImage:"assets/img/swim-palm-model.jpg", aiModel:"assets/img/swim-palm-model.jpg",
     gallery:[{label:"Palm print",src:"assets/img/swim-palm-clear.jpg",original:"assets/img/swim-palm-original.jpg"},{label:"Green floral",src:"assets/img/swim-green-clear.jpg",original:"assets/img/swim-green-original.jpg"},{label:"Pink and green swirl",src:"assets/img/swim-pink-clear.jpg",original:"assets/img/swim-pink-original.jpg"},{label:"Assorted designs",src:"assets/img/swim-assortment-clear.jpg",original:"assets/img/swim-assortment-original.jpg"}],
     aiViews:[{label:"Front · original photo",src:"assets/img/swim-palm-original.jpg"},{label:"Side · AI illustration",src:"assets/img/swim-palm-side-ai.jpg"},{label:"Back · AI illustration",src:"assets/img/swim-palm-back-ai.jpg"}], frames:[], video:""
+  },
+  {
+    id:"viessmann-mens-half-sleeve-tshirt", shopCategories:["mens-short-sleeve"], group:"Apparel", category:"T-Shirts",
+    name:"Men’s Half Sleeve T-Shirt", price:12/3.67, wholesale:8/3.67, minWholesale:10,
+    rating:null, reviews:0, badge:"Bulk Available", stock:1382, brandNote:"Viessman",
+    colors:["Black"], sizes:["S","M","L","XL","XXL"],
+    desc:"Men’s half sleeve T-shirt. Brand as supplied: Viessman. Stock: 1,382 pieces; one colour available.",
+    image:"assets/img/viessmann-clear.jpg", originalImage:"assets/img/viessmann-original.jpg", imageBg:"#f3f1ef",
+    cardImage:"assets/img/viessmann-model.jpg", aiModel:"assets/img/viessmann-model.jpg",
+    aiViews:[{label:"Front · original photo",src:"assets/img/viessmann-original.jpg"},{label:"Side · AI illustration",src:"assets/img/viessmann-side-ai.jpg"},{label:"Back · AI illustration",src:"assets/img/viessmann-back-ai.jpg"}], frames:[], video:""
   }
 ];
