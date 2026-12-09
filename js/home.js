@@ -22,21 +22,25 @@ if (track) {
   track.innerHTML = SHOP_CATEGORIES.map(link).join('');
 }
 
-// Respect reduced motion and let visitors pause the decorative hero video.
-const heroVideo = document.getElementById('heroMotion');
+// Pause or replay the animated clothes.
+const heroMotion = document.getElementById('heroMotion');
 const motionToggle = document.querySelector('.hero-motion-toggle');
-if (heroVideo && motionToggle) {
-  const updateMotion = () => {
-    const paused = heroVideo.paused;
+if (heroMotion && motionToggle) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paused = reduced;
+  const update = () => {
     motionToggle.textContent = paused ? '▶  PLAY MOTION' : '❚❚  PAUSE MOTION';
     motionToggle.setAttribute('aria-pressed', String(paused));
   };
-  heroVideo.addEventListener('play', updateMotion);
-  heroVideo.addEventListener('pause', updateMotion);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) heroVideo.pause();
   motionToggle.addEventListener('click', () => {
-    if (heroVideo.paused) heroVideo.play().catch(updateMotion);
-    else heroVideo.pause();
+    if (reduced) return;
+    paused = !paused;
+    heroMotion.classList.toggle('motion-paused', paused);
+    if (!paused) {
+      heroMotion.querySelectorAll('.hanging-item').forEach(item => { item.style.animation = 'none'; void item.getBoundingClientRect(); item.style.animation = ''; });
+    }
+    update();
   });
-  updateMotion();
+  if (reduced) motionToggle.hidden = true;
+  update();
 }
