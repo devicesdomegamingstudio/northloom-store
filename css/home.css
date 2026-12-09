@@ -119,3 +119,11 @@
  .bottom-callout h2{font-size:clamp(32px,9vw,38px);overflow-wrap:anywhere}
  .circle-link{width:88px;height:88px}
 }
+@media(max-width:600px){
+ .home .brand-logo{min-height:44px}
+ .home .curr-select,.home .icon-btn{min-height:44px}
+ .home .mobile-menu-toggle{min-width:44px;width:44px}
+ .shop-shortcuts a{min-height:44px;display:inline-flex;align-items:center}
+ .hero-motion-toggle{min-height:44px;padding:12px 16px;font-size:10px}
+ .category-heading a,.section-intro a,.future-footer a,.text-link{min-height:44px;display:inline-flex;align-items:center}
+}

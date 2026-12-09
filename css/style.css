@@ -297,3 +297,18 @@ footer a:hover{color:var(--brand)}
 }
 :focus-visible{outline:3px solid #ff2e63;outline-offset:3px}
 html,body{max-width:100%;overflow-x:clip}
+a,button,select,input,textarea{touch-action:manipulation}
+.zoom-toggle{min-height:44px;padding:12px 18px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:800 13px/1 var(--display);cursor:pointer;box-shadow:3px 3px 0 var(--brand)}
+.zoom-toggle[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--yellow)}
+.zoom-help{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.ai-view-buttons button,.gallery-buttons button{min-height:44px}
+.product-gallery>a{min-height:44px;display:inline-flex;align-items:center}
+
+@media(max-width:600px){.foot-grid a{min-height:44px;display:flex;align-items:center}}
+@media(max-width:600px){
+ .nav .brand-logo{min-height:44px}
+ .nav .curr-select{min-height:44px}
+ .nav .icon-btn,.mobile-menu-toggle{min-width:44px;width:44px;min-height:44px}
+ .qty button{min-width:44px}
+ .category-side-button{min-height:44px}
+}
