@@ -44,7 +44,7 @@ function toast(msg){let t=document.getElementById("toast");if(!t){t=document.cre
 function injectHeader(){
   const el=document.getElementById("siteHeader");if(!el)return;
   el.innerHTML=`<div class="container nav">
-    <a href="index.html" class="logo">ZD <span>GLOBAL</span></a>
+    <a href="index.html" class="logo brand-logo" aria-label="ZD Global home"><span class="brand-mark" aria-hidden="true">ZD<i>✦</i></span><span class="brand-name">GLOBAL<small>STYLE WITHOUT BORDERS</small></span></a>
     <nav class="nav-links">
       <a href="products.html">Shop</a>
       <a href="wholesale.html">Wholesale</a>

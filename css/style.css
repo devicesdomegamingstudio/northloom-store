@@ -184,3 +184,15 @@ footer a:hover{color:var(--brand)}
   .field.row2{grid-template-columns:1fr}.slide h1{font-size:32px}.slides{height:420px}
   .marquee-track{animation-duration:18s}
 }
+
+/* ZD Global: colourful, animated wordmark */
+.nav .brand-logo{display:inline-flex;align-items:center;gap:9px;flex:none;line-height:1;letter-spacing:0;white-space:nowrap;transition:transform .25s ease}
+.nav .brand-logo:hover{transform:translateY(-2px)}
+.nav .brand-mark{position:relative;display:grid;place-items:center;width:51px;height:44px;border:2px solid #281057;border-radius:13px 5px 13px 5px;background:linear-gradient(135deg,#ff4c85,#ff8b42);color:#fff;font-size:21px;font-weight:900;letter-spacing:-2px;box-shadow:3px 3px 0 #281057;transform:rotate(-4deg);transition:transform .3s ease}
+.nav .brand-logo:hover .brand-mark{transform:rotate(3deg) scale(1.05)}
+.nav .brand-mark i{position:absolute;right:-7px;top:-8px;font-style:normal;font-size:15px;color:#6c2de3;text-shadow:1px 1px #fff;animation:brand-spark 3s ease-in-out infinite}
+.nav .brand-name{display:flex;flex-direction:column;gap:4px;font-size:22px;font-weight:900;letter-spacing:-1px;color:#5721bc}
+.nav .brand-name small{font:800 7px/1 system-ui,sans-serif;letter-spacing:1.05px;color:#ce2361}
+@keyframes brand-spark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(35deg) scale(1.25)}}
+@media(max-width:480px){.nav .brand-logo{gap:7px}.nav .brand-mark{width:43px;height:39px;font-size:19px}.nav .brand-name{font-size:18px}.nav .brand-name small{font-size:6px;letter-spacing:.7px}}
+@media(prefers-reduced-motion:reduce){.nav .brand-mark i{animation:none}.nav .brand-logo,.nav .brand-mark{transition:none}}
