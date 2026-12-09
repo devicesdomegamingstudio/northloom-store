@@ -111,28 +111,19 @@ function buildMarquee(){
 }
 
 /* ---------- 360 viewer (drag to rotate) ---------- */
-function init360(){
-  const v=document.getElementById("viewer");if(!v)return;
-  const spin=v.querySelector(".spin");
-  const frames=window._FRAMES_||[];
-  if(!frames.length) return;
-  let dragging=false,startX=0,frame=0,rot=0;
-  v.addEventListener("mousedown",e=>{dragging=true;startX=e.clientX;});
+(function(){
+  let dragging=false,startX=0,frame=0;
+  const framesNow=()=>window._FRAMES_||[];
+  const spinNow=()=>{const v=document.getElementById("viewer");return v?v.querySelector(".spin"):null;};
+  const apply=d=>{const frames=framesNow();if(!frames.length)return;const spin=spinNow();if(!spin)return;frame=(frame+d)%frames.length;if(frame<0)frame+=frames.length;spin.style.backgroundImage=`url(${frames[frame]})`;};
+  window.addEventListener("mousedown",e=>{const v=document.getElementById("viewer");if(v&&v.contains(e.target)){dragging=true;startX=e.clientX;frame=0;}});
   window.addEventListener("mouseup",()=>dragging=false);
-  window.addEventListener("mousemove",e=>{
-    if(!dragging)return;const dx=e.clientX-startX;startX=e.clientX;
-    if(frames.length){
-      frame=(frame+Math.round(dx/8))%frames.length; if(frame<0)frame+=frames.length;
-      spin.style.backgroundImage=`url(${frames[frame]})`;
-    }else{
-      rot+=dx*0.6; spin.style.transform=`rotateY(${rot}deg)`;
-    }
-  });
-  // touch
-  v.addEventListener("touchstart",e=>{dragging=true;startX=e.touches[0].clientX;});
-  v.addEventListener("touchend",()=>dragging=false);
-  v.addEventListener("touchmove",e=>{if(!dragging)return;const dx=e.touches[0].clientX-startX;if(Math.abs(dx)<8)return;const steps=Math.trunc(dx/8);startX+=steps*8;frame=(frame+steps%frames.length+frames.length)%frames.length;spin.style.backgroundImage=`url(${frames[frame]})`;});
-}
+  window.addEventListener("mousemove",e=>{if(!dragging)return;const dx=e.clientX-startX;if(Math.abs(dx)<8)return;const steps=Math.trunc(dx/8);startX+=steps*8;apply(steps);});
+  window.addEventListener("touchstart",e=>{const v=document.getElementById("viewer");if(v&&v.contains(e.target)){dragging=true;startX=e.touches[0].clientX;frame=0;}},{passive:true});
+  window.addEventListener("touchend",()=>dragging=false);
+  window.addEventListener("touchmove",e=>{if(!dragging)return;const dx=e.touches[0].clientX-startX;if(Math.abs(dx)<8)return;const steps=Math.trunc(dx/8);startX+=steps*8;apply(steps);},{passive:true});
+})();
+function init360(){}
 
 /* ---------- Reseller referral ---------- */
 function getRef(){return localStorage.getItem(REF_KEY)||"";}
