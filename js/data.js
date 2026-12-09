@@ -123,6 +123,18 @@ const PRODUCTS = [
     missingViewsNote:"Estimated side/back AI views are not available yet; the front model (Cream, Grey check) and AI-ironed photos are shown instead. Side/back estimates are being prepared.", frames:[], video:""
   },
   {
+    id:"moin-unisex-hoodie", shopCategories:["unisex-hoodies"], group:"Apparel", category:"Hoodies",
+    name:"Moin Unisex Hoodie", price:20/3.67, wholesale:14/3.67, minWholesale:10,
+    rating:null, reviews:0, badge:"Bulk Available", stock:1311, brandNote:"Moin",
+    colors:["Cream (Tofu)", "Knockout Pink", "Teal green", "Neon green", "Royal blue", "Neon yellow"], sizes:["S","M","L","XL","XXL","XXXL"],
+    desc:"Unisex hoodie. Brand as supplied: Moin (garment neck label reads J+T Brown by STOLZ; colour names on labels: Tofu, Knockout Pink). Stock: 1,311 pieces; 5 colours reported, six pictured (cream, knockout pink, teal green, neon green, royal blue, neon yellow). Sizes S–XXXL. Model images are AI illustrations and may differ from the supplied photos; please confirm availability on WhatsApp.",
+    image:"assets/img/moin-hoodies/ironed-cream.jpg", imageBg:"#f3f1ec", cardImage:"assets/img/moin-hoodies/model-cream.jpg", mainImage:"assets/img/moin-hoodies/model-cream.jpg",
+    mainImages:{"Cream (Tofu)":"assets/img/moin-hoodies/model-cream.jpg", "Knockout Pink":"assets/img/moin-hoodies/model-pink.jpg", "Teal green":"assets/img/moin-hoodies/ironed-teal.jpg", "Neon green":"assets/img/moin-hoodies/ironed-neon-green.jpg", "Royal blue":"assets/img/moin-hoodies/ironed-blue.jpg", "Neon yellow":"assets/img/moin-hoodies/ironed-neon-yellow.jpg"},
+    galleryNote:"Flat product photos have been AI-ironed and cleaned; tags and stock notes were removed. Cream and Knockout Pink open on AI model illustrations; other designs show AI-ironed product photos. All model and AI images are approximate and may differ; please confirm colour, design and stock on WhatsApp.", galleryOriginalLabel:"View supplied photo ↗",
+    gallery:[{label:"Cream (Tofu) · AI-ironed",src:"assets/img/moin-hoodies/ironed-cream.jpg",original:"assets/img/moin-hoodies/supplied-cream.jpg"},{label:"Knockout Pink · AI-ironed",src:"assets/img/moin-hoodies/ironed-pink.jpg",original:"assets/img/moin-hoodies/supplied-pink.jpg"},{label:"Teal green · AI-ironed",src:"assets/img/moin-hoodies/ironed-teal.jpg",original:"assets/img/moin-hoodies/supplied-teal.jpg"},{label:"Neon green · AI-ironed",src:"assets/img/moin-hoodies/ironed-neon-green.jpg",original:"assets/img/moin-hoodies/supplied-packaged.jpg"},{label:"Royal blue · AI-ironed",src:"assets/img/moin-hoodies/ironed-blue.jpg",original:"assets/img/moin-hoodies/supplied-packaged.jpg"},{label:"Neon yellow · AI-ironed",src:"assets/img/moin-hoodies/ironed-neon-yellow.jpg",original:"assets/img/moin-hoodies/supplied-packaged.jpg"},{label:"White (Tofu) · AI-ironed",src:"assets/img/moin-hoodies/ironed-white.jpg",original:"assets/img/moin-hoodies/supplied-packaged.jpg"}],
+    missingViewsNote:"Estimated side/back AI views are not available yet; the front model (Cream, Knockout Pink) and AI-ironed photos are shown instead.", frames:[], video:""
+  },
+  {
     id:"pepco-baby-boys-tshirts", shopCategories:["baby-boys-tshirts"], group:"Apparel", category:"T-Shirts",
     name:"Pepco Baby Boys’ T-Shirt", price:11/3.67, wholesale:6/3.67, minWholesale:10,
     rating:null, reviews:0, badge:"Bulk Available", stock:4603, brandNote:"Pepco",
