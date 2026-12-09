@@ -10,7 +10,7 @@
 
 const STORE = {
   name: "NORTHLOOM",
-  tagline: "Premium Apparel & Lifestyle, Shipped Worldwide",
+  tagline: "Premium Apparel & Lifestyle, Based in the UAE",
   email: "hello@northloom.com",
   whatsapp: "923006114899",
   whatsappSecond: "971547580781",
@@ -19,7 +19,7 @@ const STORE = {
   rates: { USD:1, GBP:0.79, EUR:0.92, AED:3.67, PKR:278 },
   symbols: { USD:"$", GBP:"£", EUR:"€", AED:"AED ", PKR:"Rs " },
   groups: ["Apparel", "Caps", "Jewelry", "Makeup"],
-  freeShipOver: 99,
+  uaeDelivery: 30/3.67,
   wholesaleMin: 10
 };
 

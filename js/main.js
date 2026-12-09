@@ -67,7 +67,7 @@ function injectFooter(){
       <p style="font-size:14px">✉️ ${STORE.email}<br>💬 <a href="${STORE.waLink()}" target="_blank">WhatsApp: +${STORE.whatsapp}</a><br>💬 <a href="https://wa.me/${STORE.whatsappSecond}" target="_blank" rel="noopener">WhatsApp: +${STORE.whatsappSecond}</a></p></div>
     <div><h4>Shop</h4><a href="products.html">All Products</a><a href="wholesale.html">Wholesale / Bulk</a><a href="products.html">T-Shirts</a><a href="products.html">Trousers</a></div>
     <div><h4>Partner</h4><a href="reseller.html">Sell With Us</a><a href="request.html">Request an Item</a><a href="about.html">Size Guide</a><a href="about.html">FAQ</a></div>
-    <div><h4>Company</h4><a href="about.html">About Us</a><a href="about.html">Shipping</a><a href="about.html">Returns</a><a href="about.html">Contact</a></div>
+    <div><h4>Company</h4><a href="about.html">About Us</a><a href="about.html#delivery">Delivery Information</a><a href="about.html">Returns</a><a href="about.html">Contact</a></div>
   </div>
   <div class="foot-bottom">© ${new Date().getFullYear()} NORTHLOOM. All rights reserved. Based in the UAE.</div></div>`;
 }
@@ -77,7 +77,7 @@ function waOrderText(){
   const cart=getCart();if(!cart.length)return "Hello NORTHLOOM, I'd like to place an order.";
   let lines="*New Order — NORTHLOOM*%0A";
   cart.forEach(i=>{lines+=`• ${i.qty}× ${i.name} (${i.mode==="wholesale"?"Wholesale":"Retail"}${i.color?", "+i.color:""}${i.size?", Size "+i.size:""}) — ${money(i.price*i.qty)}%0A`;});
-  lines+=`%0A*Total:* ${money(cartSubtotal())}%0A%0AName:%0APhone:%0AAddress:%0ACountry:`;
+  lines+=`%0A*Subtotal:* ${money(cartSubtotal())}%0A*UAE delivery (30 AED):* ${money(STORE.uaeDelivery)}%0A*Total (excluding onward cargo):* ${money(cartSubtotal()+STORE.uaeDelivery)}%0A%0AFor destinations outside the UAE, my UAE cargo agent handles onward delivery and I pay their cargo charges separately.%0A%0AName:%0APhone:%0AUAE delivery address or cargo agent details:%0ADestination country:`;
   return lines;
 }
 function checkoutWhatsApp(){if(getCart().some(i=>i.mode==="wholesale" && i.qty<(PRODUCTS.find(p=>p.id===i.id)?.minWholesale||STORE.wholesaleMin))){toast("Wholesale orders require at least 10 pieces per item");return;}location.href=STORE.waLink()+"?text="+waOrderText();}

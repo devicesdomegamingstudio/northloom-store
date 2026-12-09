@@ -12,7 +12,7 @@
 <header class="site"><div id="siteHeader"></div></header>
 <section><div class="container" id="pd"></div></section>
 <footer class="site"><div id="siteFooter"></div></footer>
-<script src="js/data.js?v=20"></script><script src="js/main.js?v=5"></script>
+<script src="js/data.js?v=21"></script><script src="js/main.js?v=6"></script>
 <script>
   const id=new URLSearchParams(location.search).get("id");
   const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
@@ -63,7 +63,7 @@
           <button class="btn block" onclick="buyNow()">Add to cart — ${money(unit*sel.qty)}</button>
           <a class="btn ghost block" style="margin-top:10px" href="${STORE.waLink()}?text=${encodeURIComponent('Hi, I want to ask about: '+p.name)}" target="_blank">💬 Ask on WhatsApp</a>
           <div class="specs" style="border-top:1px solid var(--line);margin-top:22px;padding-top:18px;color:var(--muted);font-size:14px">
-            ✈️ International shipping from the UAE — contact us for details<br>💬 Ask us about availability and wholesale
+            🚚 UAE delivery: 30 AED, including delivery to your UAE cargo agent.<br>🌍 Outside UAE: your cargo agent arranges onward delivery; cargo charges are paid by you separately.<br>💬 Ask us about availability and wholesale
           </div>
         </div>
       </div>`;

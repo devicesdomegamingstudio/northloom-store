@@ -17,7 +17,7 @@
     <div style="display:grid;grid-template-columns:1.5fr .9fr;gap:34px;align-items:start" id="layout">
 
       <form id="coForm" onsubmit="placeOrder(event)">
-        <div class="notice">🌍 <b>International customers:</b> Enter your address exactly as it should appear on the courier label. Contact us for shipping options and costs.</div>
+        <div class="notice">🚚 UAE delivery costs 30 AED, including delivery to your UAE cargo agent. For destinations outside the UAE, your cargo agent arranges onward delivery and you pay their charges separately. Provide your UAE delivery address or cargo agent details below.</div>
 
         <h3>Contact</h3>
         <div class="field"><label>Full name</label><input required name="name" placeholder="John Smith"></div>
@@ -26,10 +26,10 @@
           <div><label>Phone / WhatsApp</label><input required name="phone" placeholder="+1 555 123 4567"></div>
         </div>
 
-        <h3 style="margin-top:8px">Shipping address</h3>
+        <h3 style="margin-top:8px">UAE delivery address / cargo agent</h3>
         <div class="field"><label>Address</label><input required name="addr" placeholder="123 Street Name"></div>
         <div class="field row2">
-          <div><label>City</label><input required name="city" placeholder="London"></div>
+          <div><label>City</label><input required name="city" placeholder="Dubai"></div>
           <div><label>Postal code</label><input name="zip" placeholder="EC1A 1BB"></div>
         </div>
         <div class="field row2">
@@ -44,15 +44,8 @@
           <div><label>State / Province</label><input name="state" placeholder="e.g. Texas / Dubai"></div>
         </div>
 
-        <h3 style="margin-top:8px">Payment method</h3>
-        <div class="pay-opts" id="payOpts">
-          <div class="pay active" onclick="pickPay(this,'Stripe / Card')"><b>💳 Card</b><small>Visa, Mastercard, Amex (Stripe)</small></div>
-          <div class="pay" onclick="pickPay(this,'PayPal')"><b>🅿️ PayPal</b><small>Pay with your PayPal balance</small></div>
-          <div class="pay" onclick="pickPay(this,'Bank Transfer')"><b>🏦 Bank / Wise</b><small>Manual invoice (good for wholesale)</small></div>
-        </div>
-
-        <button class="btn block" type="submit">Place order</button>
-        <p style="color:var(--muted);font-size:13px;margin-top:10px">🔒 This is a demo store. No real payment is taken. Connect Stripe / PayPal to go live.</p>
+        <button class="btn block" type="submit">Continue on WhatsApp</button>
+        <p style="color:var(--muted);font-size:13px;margin-top:10px">Your order and delivery details will be confirmed on WhatsApp. No online payment is taken here.</p>
       </form>
 
       <div class="cart-summary" id="summary"></div>
@@ -62,11 +55,9 @@
 
 <footer class="site"><div id="siteFooter"></div></footer>
 
-<script src="js/data.js?v=20"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/data.js?v=21"></script>
+<script src="js/main.js?v=6"></script>
 <script>
-  let method = "Stripe / Card";
-  function pickPay(el, m){ method=m; document.querySelectorAll(".pay").forEach(p=>p.classList.remove("active")); el.classList.add("active"); }
 
   function drawSummary(){
     const cart = getCart();
@@ -76,12 +67,12 @@
       document.getElementById("layout").style.display="none"; return;
     }
     const sub = cartSubtotal();
-    const ship = sub >= 99 ? 0 : 14;
+    const ship = STORE.uaeDelivery;
     const total = sub + ship;
     sum.innerHTML = `<h3 style="margin:0 0 12px">Order summary</h3>
       ${cart.map(i=>`<div class="summary-row"><span>${i.qty}× ${i.name} ${i.size?("("+i.size+")"):""}</span><span>${money(i.price*i.qty)}</span></div>`).join("")}
-      <div class="summary-row"><span>Shipping</span><span>${ship?money(ship):"FREE"}</span></div>
-      <div class="summary-row total"><span>Total</span><span>${money(total)}</span></div>`;
+      <div class="summary-row"><span>UAE delivery (30 AED)</span><span>${money(ship)}</span></div>
+      <div class="summary-row total"><span>Total</span><span>${money(total)}</span></div><p style="font-size:13px">Onward cargo charges outside the UAE are not included and are paid separately to your cargo agent.</p>`;
   }
 
   function placeOrder(e){
@@ -89,12 +80,9 @@
     const cart = getCart();
     if (!cart.length) return;
     const data = Object.fromEntries(new FormData(e.target).entries());
-    data.method = method;
-    data.total = money(cartSubtotal() + (cartSubtotal()>=99?0:14));
-    data.items = cart.length;
-    console.log("ORDER:", data);
-    localStorage.removeItem("nl_cart");
-    location.href = "thankyou.html?m=" + encodeURIComponent(method);
+    if (cart.some(i=>i.mode==="wholesale" && i.qty<(PRODUCTS.find(p=>p.id===i.id)?.minWholesale||STORE.wholesaleMin))){toast("Wholesale orders require at least 10 pieces per item");return;}
+    const details=`\n\nCustomer details\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\nUAE address or cargo agent: ${data.addr}, ${data.city}, ${data.state || ""}, ${data.zip || ""}\nDestination country: ${data.country}`;
+    location.href=STORE.waLink()+"?text="+waOrderText()+encodeURIComponent(details);
   }
   drawSummary();
 </script>
