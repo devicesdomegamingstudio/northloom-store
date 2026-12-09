@@ -92,3 +92,29 @@
 @keyframes garment-sway{0%,100%{transform:rotate(0)}25%{transform:rotate(1.5deg)}75%{transform:rotate(-1.5deg)}}
 .fashion-animation.motion-paused .garment-sway{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.garment-sway{animation:none}}
+
+@media(max-width:600px){
+ .home .nav{padding-left:12px;padding-right:12px;gap:5px}
+ .home .nav .curr-select{width:62px;min-width:0;padding:6px 2px;font-size:12px}
+ .home .nav .brand-logo{flex:0 1 165px;min-width:0}
+ .home .nav .brand-image{width:100%}
+ .home .nav .icon-btn{width:40px;height:44px}
+ .home .mobile-menu-toggle{background:#fff4c5}
+ .shop-shortcuts{justify-content:flex-start;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+ .shop-shortcuts a{flex:none}
+ .hero-copy h1{overflow-wrap:anywhere}
+ .tile-color h3{font-size:clamp(30px,9vw,42px);overflow-wrap:anywhere}
+ .category-scroller{touch-action:pan-x;-webkit-overflow-scrolling:touch}
+ .whatsapp-float{font-size:0;gap:0;padding:9px;width:46px;height:46px;justify-content:center}
+ .whatsapp-float span{font-size:20px}
+}
+@media(max-width:360px){.home .nav .brand-logo{flex-basis:135px}.home .nav{gap:3px}}
+@media(max-width:600px){
+ .world-inner{grid-template-columns:minmax(0,1fr)}
+ .world-inner>*{min-width:0}
+ .world-inner h2{overflow-wrap:anywhere;font-size:clamp(36px,10vw,48px)}
+ .bottom-callout{align-items:flex-start;flex-wrap:wrap}
+ .bottom-callout>div{min-width:0;flex:1 1 180px}
+ .bottom-callout h2{font-size:clamp(32px,9vw,38px);overflow-wrap:anywhere}
+ .circle-link{width:88px;height:88px}
+}

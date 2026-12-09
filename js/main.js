@@ -53,7 +53,7 @@ function injectHeader(){
       <image href="assets/img/branding/zd-logo-symbol.png" width="390" height="310" mask="url(#brand-line-mask)" />
       <image class="brand-symbol-finish" href="assets/img/branding/zd-logo-symbol.png" width="390" height="310" />
     </svg><img class="brand-image-wordmark" src="assets/img/branding/zd-logo-wordmark-clothing.png" alt=""></span></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="siteNavigation" aria-label="Main navigation">
       <a href="products.html">Shop</a>
       <a href="wholesale.html">Wholesale</a>
       <a href="reseller.html">Sell With Us</a>
@@ -61,11 +61,14 @@ function injectHeader(){
       <a href="about.html">About</a>
     </nav>
     <div class="spacer"></div>
-    <select class="curr-select" onchange="setCurrency(this.value)" title="Currency">
-      ${Object.keys(STORE.rates).map(c=>`<option value="${c}" ${c===getCurrency()?"selected":""}>${c} (${STORE.symbols[c]})</option>`).join("")}
+    <select class="curr-select" onchange="setCurrency(this.value)" title="Currency" aria-label="Currency">
+      ${Object.keys(STORE.rates).map(c=>`<option value="${c}" ${c===getCurrency()?"selected":""}>${c}</option>`).join("")}
     </select>
-    <a class="icon-btn" href="cart.html" title="Cart">🛒 <span id="cartCount" class="cart-count" style="display:none">0</span></a>
+    <a class="icon-btn" href="cart.html" title="Cart" aria-label="Shopping cart">🛒 <span id="cartCount" class="cart-count" style="display:none">0</span></a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-controls="siteNavigation" aria-expanded="false">☰</button>
   </div>`;
+  const toggle=el.querySelector('.mobile-menu-toggle'), nav=el.querySelector('#siteNavigation');
+  toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');nav.classList.toggle('mobile-open',open);});
 }
 function injectFooter(){
   const el=document.getElementById("siteFooter");if(!el)return;
@@ -126,7 +129,7 @@ function init360(){
   // touch
   v.addEventListener("touchstart",e=>{dragging=true;startX=e.touches[0].clientX;});
   v.addEventListener("touchend",()=>dragging=false);
-  v.addEventListener("touchmove",e=>{if(!dragging)return;const dx=e.touches[0].clientX-startX;startX=e.touches[0].clientX;rot+=dx*0.6;spin.style.transform=`rotateY(${rot}deg)`;});
+  v.addEventListener("touchmove",e=>{if(!dragging)return;const dx=e.touches[0].clientX-startX;if(Math.abs(dx)<8)return;const steps=Math.trunc(dx/8);startX+=steps*8;frame=(frame+steps%frames.length+frames.length)%frames.length;spin.style.backgroundImage=`url(${frames[frame]})`;});
 }
 
 /* ---------- Reseller referral ---------- */

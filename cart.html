@@ -5,7 +5,7 @@
 <title>Your Cart — ZD Global</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <header class="site"><div id="siteHeader"></div></header>
@@ -16,7 +16,7 @@
   </div>
 </section>
 <footer class="site"><div id="siteFooter"></div></footer>
-<script src="js/data.js?v=32"></script><script src="js/main.js?v=13"></script>
+<script src="js/data.js?v=32"></script><script src="js/main.js?v=14"></script>
 <script>
   function renderCart(){
     const cart=getCart();const wrap=document.getElementById("cartWrap");
@@ -32,7 +32,7 @@
         <div style="text-align:right"><div style="font-weight:700">${money(i.price*i.qty)}</div><a style="color:var(--brand);font-size:13px;cursor:pointer" onclick="removeItem('${i.key}')">Remove</a></div>
       </div>`).join("");
     const sub=cartSubtotal();const ship=STORE.uaeDelivery;const total=sub+ship;
-    wrap.innerHTML=`<div style="display:grid;grid-template-columns:1.6fr .9fr;gap:30px;align-items:start">
+    wrap.innerHTML=`<div class="cart-layout">
       <div>${items}</div>
       <div class="cart-summary">
         <h3 style="margin:0 0 12px">Order summary</h3>
