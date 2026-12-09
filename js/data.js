@@ -98,6 +98,17 @@ const PRODUCTS = [
     aiViews:[{label:"Front · AI-enhanced",src:"assets/img/viessmann-long-studio.jpg"},{label:"Side · AI illustration",src:"assets/img/viessmann-long-side-fixed.jpg"},{label:"Back · AI illustration",src:"assets/img/viessmann-long-back-ai.jpg"}], frames:[], video:""
   },
   {
+    id:"tahari-ladies-printed-shirts", shopCategories:["ladies-shirts"], group:"Apparel", category:"Ladies’ Shirts",
+    name:"Tahari Ladies’ Printed Shirt", price:23/3.67, wholesale:16/3.67, minWholesale:10,
+    rating:null, reviews:0, badge:"Bulk Available", stock:1800, brandNote:"Tahari",
+    colors:["Green & rust leaves","Blue mosaic","Navy & peach","Blue paisley","Cream & black","Mauve","Rust swirls","Green & white","Black swirls","Pink & white"], sizes:["S","M","L","XL","XXL"],
+    desc:"Ladies’ printed shirts. Brand as supplied: Tahari. Stock: 1,800 pieces; 10 colours/designs. Select a design and confirm availability on WhatsApp. Model images are AI illustrations; prints, colours and garment details may differ from the supplied photos.",
+    image:"assets/img/tahari/assorted-reference.jpg", imageBg:"#f3f1ec", cardImage:"assets/img/tahari/model-leaf.jpg", mainImage:"assets/img/tahari/model-leaf.jpg",
+    mainImages:{"Green & rust leaves":"assets/img/tahari/model-leaf.jpg","Blue mosaic":"assets/img/tahari/model-mosaic.jpg","Navy & peach":"assets/img/tahari/model-navy.jpg","Blue paisley":"assets/img/tahari/model-paisley.jpg","Cream & black":"assets/img/tahari/model-cream-black.jpg","Mauve":"assets/img/tahari/model-purple.jpg","Rust swirls":"assets/img/tahari/model-rust.jpg","Green & white":"assets/img/tahari/model-green.jpg","Black swirls":"assets/img/tahari/model-swirls.jpg","Pink & white":"assets/img/tahari/model-pink.jpg"},
+    galleryNote:"Select a colour above to see its AI model illustration. These illustrations are approximate, especially where the supplied shirts were folded. Refer to the supplied photos for prints and confirm the design before ordering.", galleryOriginalLabel:"View supplied photo ↗",
+    gallery:[{label:"Assorted designs · supplied photo",src:"assets/img/tahari/assorted-reference.jpg",original:"assets/img/tahari/assorted-reference.jpg"},{label:"Navy print · supplied photo",src:"assets/img/tahari/hanging-reference.jpg",original:"assets/img/tahari/hanging-reference.jpg"},{label:"Leaf print · supplied reference",src:"assets/img/tahari/leaf-reference.jpg",original:"assets/img/tahari/leaf-reference.jpg"},{label:"Mosaic print · supplied reference",src:"assets/img/tahari/mosaic-reference.jpg",original:"assets/img/tahari/mosaic-reference.jpg"}], frames:[], video:""
+  },
+  {
     id:"pepco-mens-printed-half-sleeve-tshirt", shopCategories:["mens-short-sleeve"], group:"Apparel", category:"T-Shirts",
     name:"Pepco Men’s Printed Half Sleeve T-Shirt", price:12/3.67, wholesale:7/3.67, minWholesale:10,
     rating:null, reviews:0, badge:"Bulk Available", stock:2570, brandNote:"Pepco",
