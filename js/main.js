@@ -52,7 +52,7 @@ function injectHeader(){
       </mask></defs>
       <image href="assets/img/branding/zd-logo-symbol.png" width="390" height="310" mask="url(#brand-line-mask)" />
       <image class="brand-symbol-finish" href="assets/img/branding/zd-logo-symbol.png" width="390" height="310" />
-    </svg><img class="brand-image-wordmark" src="assets/img/branding/zd-logo-wordmark.png" alt=""></span></a>
+    </svg><img class="brand-image-wordmark" src="assets/img/branding/zd-logo-wordmark-clothing.png" alt=""></span></a>
     <nav class="nav-links">
       <a href="products.html">Shop</a>
       <a href="wholesale.html">Wholesale</a>
