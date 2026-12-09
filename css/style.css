@@ -225,3 +225,12 @@ footer a:hover{color:var(--brand)}
 /* ZD initials: a contrasting, expressive signature beside GLOBAL. */
 .nav .brand-initials{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:37px;letter-spacing:-4px;color:#007f88;text-shadow:2px 2px 0 #8bf2d1}
 @media(max-width:480px){.nav .brand-initials{font-size:31px}}
+
+/* A clean, staged logo reveal; the O keeps its playful bounce. */
+.nav .brand-initials{display:inline-block;animation:brand-initial-reveal .65s cubic-bezier(.16,1,.3,1) both}
+.nav .brand-global{display:inline-block;animation:brand-global-reveal .8s cubic-bezier(.16,1,.3,1) .12s both}
+.nav .brand-wordmark small{animation:brand-tagline-reveal .55s ease .65s both}
+@keyframes brand-initial-reveal{from{opacity:0;transform:translateY(12px) scale(.92);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes brand-global-reveal{from{opacity:0;transform:translateX(-12px);filter:blur(3px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
+@keyframes brand-tagline-reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.nav .brand-initials,.nav .brand-global,.nav .brand-wordmark small{animation:none}}
