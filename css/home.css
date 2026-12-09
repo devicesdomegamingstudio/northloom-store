@@ -51,3 +51,4 @@
 @media(max-width:480px){.home .nav .brand-initials{font-size:28px}.home .nav .brand-global{font-size:17px}.home .nav .brand-dot{font-size:20px}.home .nav .brand-wordmark small{font-size:6px;letter-spacing:1.5px}}
 .home .nav .brand-initials{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:37px;letter-spacing:-4px;color:#007f88;text-shadow:2px 2px 0 #8bf2d1}
 @media(max-width:480px){.home .nav .brand-initials{font-size:31px}}
+.home .nav .brand-initials{font-family:'Archivo Black',sans-serif;font-style:normal;font-weight:900;letter-spacing:-2px}
