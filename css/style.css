@@ -208,3 +208,17 @@ footer a:hover{color:var(--brand)}
 .nav .brand-orbit{position:absolute;top:-8px;right:-9px;font-size:13px;color:#f23572;animation:brand-spark 3s ease-in-out infinite}
 @media(max-width:480px){.nav .brand-initials{font-size:30px}.nav .brand-global{font-size:16px}.nav .brand-dot{font-size:20px}.nav .brand-wordmark small{font-size:6px;letter-spacing:1.5px}}
 @media(prefers-reduced-motion:reduce){.nav .brand-orbit{animation:none}}
+
+/* The O rolls in from the side, bouncing into its place in GLOBAL. */
+.nav .brand-bouncing-o{display:inline-block;animation:logo-ball-in 1.9s cubic-bezier(.2,.7,.2,1) .25s both;transform-origin:center;will-change:transform}
+@keyframes logo-ball-in{
+  0%{transform:translate(65px,-26px) rotate(180deg);opacity:0}
+  8%{opacity:1}
+  28%{transform:translate(42px,5px) rotate(115deg) scale(1.15,.85)}
+  46%{transform:translate(27px,-16px) rotate(70deg) scale(.95,1.05)}
+  62%{transform:translate(14px,4px) rotate(35deg) scale(1.12,.88)}
+  76%{transform:translate(7px,-7px) rotate(16deg)}
+  88%{transform:translate(2px,2px) rotate(5deg) scale(1.06,.94)}
+  100%{transform:translate(0,0) rotate(0) scale(1);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.nav .brand-bouncing-o{animation:none;will-change:auto}}
