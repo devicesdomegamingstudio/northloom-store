@@ -40,3 +40,12 @@
 
 /* Keep the colourful wordmark visible against the yellow home header. */
 .home .nav .brand-mark{color:#fff}.home .nav .brand-name{color:#5721bc}.home .nav .brand-name small{color:#ce2361}
+
+/* Header wordmark: override the home's legacy monochrome logo rules. */
+.home .nav .brand-wordmark{column-gap:7px;padding:2px 2px 3px}
+.home .nav .brand-initials{font-family:'Archivo Black',sans-serif;font-style:normal;font-size:33px;letter-spacing:-3px;line-height:1;color:#6a21c8;text-shadow:2px 2px 0 #ff718c}
+.home .nav .brand-global{font-family:'Archivo Black',sans-serif;font-size:21px;letter-spacing:-1.3px;color:#e82768}
+.home .nav .brand-dot{color:#6a21c8;font-size:25px}
+.home .nav .brand-orbit{color:#e82768}
+.home .nav .brand-wordmark small{font-family:Manrope,sans-serif;font-size:7px;letter-spacing:2px;color:#51249c}
+@media(max-width:480px){.home .nav .brand-initials{font-size:28px}.home .nav .brand-global{font-size:17px}.home .nav .brand-dot{font-size:20px}.home .nav .brand-wordmark small{font-size:6px;letter-spacing:1.5px}}
