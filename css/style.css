@@ -222,3 +222,6 @@ footer a:hover{color:var(--brand)}
   100%{transform:translate(0,0) rotate(0) scale(1);opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.nav .brand-bouncing-o{animation:none;will-change:auto}}
+/* ZD initials: a contrasting, expressive signature beside GLOBAL. */
+.nav .brand-initials{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:37px;letter-spacing:-4px;color:#007f88;text-shadow:2px 2px 0 #8bf2d1}
+@media(max-width:480px){.nav .brand-initials{font-size:31px}}
