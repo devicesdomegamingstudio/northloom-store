@@ -67,3 +67,22 @@
 @keyframes hang-arrive{0%{opacity:0;transform:translateY(-190px) rotate(-8deg)}55%{opacity:1;transform:translateY(10px) rotate(3deg)}78%{transform:translateY(-5px) rotate(-2deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
 .fashion-animation.motion-paused .hanging-item{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.hanging-item{animation:none}}
+
+/* A calmer, balanced hero: the moving illustration has its own space. */
+.hero-editorial{display:grid;grid-template-columns:1fr 1fr;min-height:540px;background:#ff5b86}
+.hero-copy{min-height:0;padding:70px 9% 65px 10%;justify-content:center;background:#ff5b86;background-image:none}
+.hero-copy .eyebrow{transform:none}
+.hero-copy h1{font-size:clamp(48px,5.2vw,76px);margin:28px 0 20px}
+.hero-copy p{margin:0;max-width:340px}
+.hero-actions{margin-top:26px}
+.hero-motion-toggle{margin-top:20px}
+.hero-photo{position:relative;inset:auto;opacity:1;min-height:0;padding:36px;background:#6127bc;display:flex;align-items:center;justify-content:center}
+.hero-photo>.fashion-animation{position:relative;inset:auto;width:100%;height:auto;max-height:500px;max-width:560px;border-radius:18px;display:block}
+@media(max-width:800px){
+ .hero-editorial{display:flex;flex-direction:column;min-height:0}
+ .hero-copy{min-height:0;padding:48px 6% 40px;background:#ff5b86}
+ .hero-copy h1{font-size:clamp(44px,9vw,70px);text-shadow:none}
+ .hero-photo{position:relative;inset:auto;height:auto;min-height:0;opacity:1;padding:24px 6%}
+ .hero-photo>.fashion-animation{max-width:540px;max-height:none}
+}
+@media(max-width:480px){.hero-copy{padding:38px 6% 34px}.hero-copy h1{font-size:clamp(42px,10vw,52px)}.hero-photo{padding:18px 6%}.hero-actions{flex-direction:row}}
