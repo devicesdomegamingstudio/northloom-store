@@ -111,6 +111,17 @@ const PRODUCTS = [
     gallery:[{label:"Assorted designs · supplied photo",src:"assets/img/tahari/assorted-reference.jpg",original:"assets/img/tahari/assorted-reference.jpg"},{label:"Navy print · supplied photo",src:"assets/img/tahari/hanging-reference.jpg",original:"assets/img/tahari/hanging-reference.jpg"},{label:"Leaf print · supplied reference",src:"assets/img/tahari/leaf-reference.jpg",original:"assets/img/tahari/leaf-reference.jpg"},{label:"Mosaic print · supplied reference",src:"assets/img/tahari/mosaic-reference.jpg",original:"assets/img/tahari/mosaic-reference.jpg"}], frames:[], video:""
   },
   {
+    id:"pepco-baby-boys-tshirts", shopCategories:["baby-boys-tshirts"], group:"Apparel", category:"T-Shirts",
+    name:"Pepco Baby Boys’ T-Shirt", price:11/3.67, wholesale:6/3.67, minWholesale:10,
+    rating:null, reviews:0, badge:"Bulk Available", stock:4603, brandNote:"Pepco",
+    colors:["Charcoal speckle", "White floral", "Navy & green stripe", "Sage paisley", "White navy dots", "Light blue print"], sizes:["104","110","116","122","128","134"],
+    desc:"Baby boys’ T-shirts. Brand as supplied: Pepco. Stock: 4,603 pieces; 12 colours/designs available, six pictured. Contact us on WhatsApp to confirm remaining designs and size availability. Model images are AI illustrations; prints, colours and details may differ from the supplied photos.",
+    image:"assets/img/pepco-baby/photo-speckle.jpg", imageBg:"#f3f1ec", cardImage:"assets/img/pepco-baby/model-speckle.jpg", mainImage:"assets/img/pepco-baby/model-speckle.jpg",
+    mainImages:{"Charcoal speckle":"assets/img/pepco-baby/model-speckle.jpg", "White floral":"assets/img/pepco-baby/model-flower.jpg", "Navy & green stripe":"assets/img/pepco-baby/model-stripe.jpg", "Sage paisley":"assets/img/pepco-baby/model-paisley.jpg", "White navy dots":"assets/img/pepco-baby/model-dots.jpg", "Light blue print":"assets/img/pepco-baby/model-blue.jpg"},
+    galleryNote:"Supplied photos lightly enhanced for clarity; stock notes and tags remain visible. Select a design above to see its AI model. Models are approximate; consult the photos for the actual garment. Please confirm all designs and availability on WhatsApp.", galleryOriginalLabel:"View product photo ↗",
+    gallery:[{label:"Charcoal speckle \u00b7 supplied photo",src:"assets/img/pepco-baby/photo-speckle.jpg",original:"assets/img/pepco-baby/photo-speckle.jpg"}, {label:"White floral \u00b7 supplied photo",src:"assets/img/pepco-baby/photo-flower.jpg",original:"assets/img/pepco-baby/photo-flower.jpg"}, {label:"Navy & green stripe \u00b7 supplied photo",src:"assets/img/pepco-baby/photo-stripe.jpg",original:"assets/img/pepco-baby/photo-stripe.jpg"}, {label:"Sage paisley \u00b7 supplied photo",src:"assets/img/pepco-baby/photo-paisley.jpg",original:"assets/img/pepco-baby/photo-paisley.jpg"}, {label:"White navy dots \u00b7 supplied photo",src:"assets/img/pepco-baby/photo-dots.jpg",original:"assets/img/pepco-baby/photo-dots.jpg"}, {label:"Light blue print \u00b7 supplied photo",src:"assets/img/pepco-baby/photo-blue.jpg",original:"assets/img/pepco-baby/photo-blue.jpg"}], frames:[], video:""
+  },
+  {
     id:"pepco-mens-printed-half-sleeve-tshirt", shopCategories:["mens-short-sleeve"], group:"Apparel", category:"T-Shirts",
     name:"Pepco Men’s Printed Half Sleeve T-Shirt", price:12/3.67, wholesale:7/3.67, minWholesale:10,
     rating:null, reviews:0, badge:"Bulk Available", stock:2570, brandNote:"Pepco",
