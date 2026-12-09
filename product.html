@@ -12,7 +12,7 @@
 <header class="site"><div id="siteHeader"></div></header>
 <section><div class="container" id="pd"></div></section>
 <footer class="site"><div id="siteFooter"></div></footer>
-<script src="js/data.js?v=25"></script><script src="js/main.js?v=12"></script>
+<script src="js/data.js?v=26"></script><script src="js/main.js?v=12"></script>
 <script>
   const id=new URLSearchParams(location.search).get("id");
   const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
@@ -39,7 +39,7 @@
           ${p.originalImage?`<div style="margin-top:20px"><strong>Enhanced product photo</strong><img src="${p.image}" alt="Straightened product photo" style="display:block;width:100%;border-radius:12px;margin-top:8px"></div><p style="font-size:13px">${p.photoNote||"Lightly enhanced photo."} <a href="${p.originalImage}" target="_blank" rel="noopener">View original photo ↗</a></p>`:""}
           ${p.imageEdited?'<p style="color:var(--muted);font-size:13px">AI-enhanced image; see the original front photo below for the most accurate details.</p>':''}
           ${p.aiViews?`<div class="ai-views"><strong>Explore the product</strong><p>Side and back: AI-generated estimates, not verified views. See the front label for its source. Colours, patterns and details may differ.</p><div class="ai-view-buttons">${p.aiViews.map((view,i)=>`<button type="button" onclick="showAiView(${i})" aria-pressed="${i===0}">${view.label}</button>`).join("")}</div><div id="aiViewDrag" class="ai-view-drag" aria-label="Drag left or right to change product view"><img id="aiViewImage" draggable="false" src="${p.aiViews[0].src}" alt="Original front product photo"><span class="ai-drag-hint">↔ Drag to explore views</span></div><p id="aiViewLabel">${p.aiViews[0].label}</p><p>Three separate views, not a continuous 360° spin. AI side and back are approximate.</p></div>`:""}
-          ${p.gallery?`<div class="product-gallery"><strong>Available designs · select an image to zoom</strong><p>${p.galleryNote||"Photos have been lightly enhanced. Confirm the design and availability before ordering."}</p><div class="gallery-buttons">${p.gallery.map((photo,i)=>`<button type="button" onclick="showGalleryPhoto(${i})"><img src="${photo.src}" alt="${photo.label}"><span>${photo.label}</span></button>`).join("")}</div><a id="galleryOriginal" href="${p.gallery[0].original}" target="_blank" rel="noopener">View original photo ↗</a></div>`:""}
+          ${p.gallery?`<div class="product-gallery"><strong>Available designs · select an image to zoom</strong><p>${p.galleryNote||"Photos have been lightly enhanced. Confirm the design and availability before ordering."}</p><div class="gallery-buttons">${p.gallery.map((photo,i)=>`<button type="button" onclick="showGalleryPhoto(${i})"><img src="${photo.src}" alt="${photo.label}"><span>${photo.label}</span></button>`).join("")}</div><a id="galleryOriginal" href="${p.gallery[0].original}" target="_blank" rel="noopener">${p.galleryOriginalLabel||"View original photo ↗"}</a></div>`:""}
           ${p.aiModel?`<div style="margin-top:22px"><strong>AI model visualization</strong><p style="font-size:13px;color:var(--muted)">Illustrative only: colors and details may differ. Please refer to the original product photo above.</p><img src="${p.aiModel}" alt="AI-generated model wearing an approximation of the product" style="width:100%;border-radius:12px"></div>`:""}
         </div>
         <div>
@@ -88,7 +88,7 @@
       drag._setView=i=>{current=i;};
     }
   }
-  function showGalleryPhoto(i){const photo=p.gallery[i];const img=document.querySelector("#viewer .spin img");if(img){img.src=photo.src;img.alt=photo.label;}document.getElementById("galleryOriginal").href=photo.original;document.getElementById("viewer").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});}
+  function showGalleryPhoto(i){const photo=p.gallery[i];const img=document.querySelector("#viewer .spin img");if(img){img.src=photo.src;img.alt=photo.label;const hint=document.querySelector("#viewer .hint");if(hint)hint.textContent=photo.label;}document.getElementById("galleryOriginal").href=photo.original;document.getElementById("viewer").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});}
   function showAiView(i){const drag=document.getElementById("aiViewDrag");if(drag&&drag._setView)drag._setView(i);const view=p.aiViews[i];document.getElementById("aiViewImage").src=view.src;document.getElementById("aiViewImage").alt=view.label;document.getElementById("aiViewLabel").textContent=view.label;document.querySelectorAll(".ai-view-buttons button").forEach((b,n)=>b.setAttribute("aria-pressed",n===i));}
   function pick(k,v){if(k==='mode'&&v==='wholesale'&&sel.qty<p.minWholesale)sel.qty=p.minWholesale;sel[k]=v;draw();}
   function chg(d){sel.qty=Math.max(1,sel.qty+d);draw();}
