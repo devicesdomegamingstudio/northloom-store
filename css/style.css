@@ -235,3 +235,13 @@ footer a:hover{color:var(--brand)}
 @keyframes brand-tagline-reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.nav .brand-initials,.nav .brand-global,.nav .brand-wordmark small{animation:none}}
 .nav .brand-initials{font-family:'Poppins',system-ui,sans-serif;font-style:normal;font-weight:900;letter-spacing:-2px}
+
+/* Customer-supplied logo: animate the original artwork without changing it. */
+.nav .brand-image{display:flex;align-items:center;width:224px;max-width:100%;line-height:0}
+.nav .brand-image img{display:block;height:auto;min-width:0}
+.nav .brand-image-symbol{width:33.333%;animation:logo-symbol-enter .8s cubic-bezier(.2,.8,.2,1) both}
+.nav .brand-image-wordmark{width:66.667%;animation:logo-word-enter .8s cubic-bezier(.2,.8,.2,1) .22s both}
+@keyframes logo-symbol-enter{0%{opacity:0;transform:translateY(-12px) scale(.8) rotate(-8deg)}65%{opacity:1;transform:translateY(2px) scale(1.04) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes logo-word-enter{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:480px){.nav .brand-image{width:178px}}
+@media(prefers-reduced-motion:reduce){.nav .brand-image-symbol,.nav .brand-image-wordmark{animation:none}}
