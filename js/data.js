@@ -1,5 +1,5 @@
 /* ============================================================
-   NORTHLOOM — Store data  (EDIT THIS FILE for your real products)
+   ZD Global — Store data  (EDIT THIS FILE for your real products)
    - price        = single/retail price (USD base)
    - wholesale    = bulk price per piece (USD base)
    - minWholesale = minimum pieces for wholesale price
@@ -9,7 +9,7 @@
    ============================================================ */
 
 const STORE = {
-  name: "NORTHLOOM",
+  name: "ZD Global",
   tagline: "Premium Apparel & Lifestyle, Based in the UAE",
   email: "hello@northloom.com",
   whatsapp: "923006114899",

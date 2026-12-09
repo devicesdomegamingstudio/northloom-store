@@ -1,5 +1,5 @@
 /* ============================================================
-   NORTHLOOM — shared logic
+   ZD Global — shared logic
    Cart · Currency · Scroll-reveal · Marquee · 360 viewer · WhatsApp
    ============================================================ */
 const CUR_KEY="nl_currency", CART_KEY="nl_cart", REF_KEY="nl_ref";
@@ -44,7 +44,7 @@ function toast(msg){let t=document.getElementById("toast");if(!t){t=document.cre
 function injectHeader(){
   const el=document.getElementById("siteHeader");if(!el)return;
   el.innerHTML=`<div class="container nav">
-    <a href="index.html" class="logo">NORTH<span>LOOM</span></a>
+    <a href="index.html" class="logo">ZD <span>GLOBAL</span></a>
     <nav class="nav-links">
       <a href="products.html">Shop</a>
       <a href="wholesale.html">Wholesale</a>
@@ -62,20 +62,20 @@ function injectHeader(){
 function injectFooter(){
   const el=document.getElementById("siteFooter");if(!el)return;
   el.innerHTML=`<div class="container"><div class="foot-grid">
-    <div><div class="logo" style="color:#fff">NORTH<span style="color:var(--brand)">LOOM</span></div>
+    <div><div class="logo" style="color:#fff">ZD <span style="color:var(--brand)">GLOBAL</span></div>
       <p style="margin:12px 0;max-width:300px;font-size:14px">${STORE.tagline}. Based in the UAE, reaching wardrobes worldwide.</p>
       <p style="font-size:14px">✉️ ${STORE.email}<br>💬 <a href="${STORE.waLink()}" target="_blank">WhatsApp: +${STORE.whatsapp}</a><br>💬 <a href="https://wa.me/${STORE.whatsappSecond}" target="_blank" rel="noopener">WhatsApp: +${STORE.whatsappSecond}</a></p></div>
     <div><h4>Shop</h4><a href="products.html">All Products</a><a href="wholesale.html">Wholesale / Bulk</a><a href="products.html">T-Shirts</a><a href="products.html">Trousers</a></div>
     <div><h4>Partner</h4><a href="reseller.html">Sell With Us</a><a href="request.html">Request an Item</a><a href="about.html">Size Guide</a><a href="about.html">FAQ</a></div>
     <div><h4>Company</h4><a href="about.html">About Us</a><a href="about.html#delivery">Delivery Information</a><a href="about.html">Returns</a><a href="about.html">Contact</a></div>
   </div>
-  <div class="foot-bottom">© ${new Date().getFullYear()} NORTHLOOM. All rights reserved. Based in the UAE.</div></div>`;
+  <div class="foot-bottom">© ${new Date().getFullYear()} ZD Global. All rights reserved. Based in the UAE.</div></div>`;
 }
 
 /* ---------- WhatsApp order ---------- */
 function waOrderText(){
-  const cart=getCart();if(!cart.length)return "Hello NORTHLOOM, I'd like to place an order.";
-  let lines="*New Order — NORTHLOOM*%0A";
+  const cart=getCart();if(!cart.length)return "Hello ZD Global, I'd like to place an order.";
+  let lines="*New Order — ZD Global*%0A";
   cart.forEach(i=>{lines+=`• ${i.qty}× ${i.name} (${i.mode==="wholesale"?"Wholesale":"Retail"}${i.color?", "+i.color:""}${i.size?", Size "+i.size:""}) — ${money(i.price*i.qty)}%0A`;});
   lines+=`%0A*Subtotal:* ${money(cartSubtotal())}%0A*UAE delivery (30 AED):* ${money(STORE.uaeDelivery)}%0A*Total (excluding onward cargo):* ${money(cartSubtotal()+STORE.uaeDelivery)}%0A%0AFor destinations outside the UAE, my UAE cargo agent handles onward delivery and I pay their cargo charges separately.%0A%0AName:%0APhone:%0AUAE delivery address or cargo agent details:%0ADestination country:`;
   return lines;
