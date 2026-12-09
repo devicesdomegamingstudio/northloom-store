@@ -245,3 +245,15 @@ footer a:hover{color:var(--brand)}
 @keyframes logo-word-enter{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:480px){.nav .brand-image{width:178px}}
 @media(prefers-reduced-motion:reduce){.nav .brand-image-symbol,.nav .brand-image-wordmark{animation:none}}
+
+/* Reveal the actual interlocked artwork along flowing Z and D paths. */
+.nav .brand-draw-symbol{display:block;flex:none;width:33.333%;height:auto;overflow:visible}
+.brand-trace{fill:none;stroke:white;stroke-width:40;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:brand-line-draw 2.7s cubic-bezier(.4,0,.2,1) forwards}
+.trace-z{animation-delay:.65s;animation-duration:2.8s}
+.brand-star-reveal{fill:white;opacity:0;animation:brand-star-in .45s ease 3.1s forwards}
+.brand-symbol-finish{opacity:0;animation:brand-symbol-complete .35s ease 3.5s forwards}
+.nav .brand-image-wordmark{animation:logo-word-enter .8s ease .7s both}
+@keyframes brand-line-draw{to{stroke-dashoffset:0}}
+@keyframes brand-star-in{to{opacity:1}}
+@keyframes brand-symbol-complete{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.brand-trace{animation:none;stroke-dashoffset:0}.brand-star-reveal,.brand-symbol-finish{animation:none;opacity:1}.nav .brand-image-wordmark{animation:none}}

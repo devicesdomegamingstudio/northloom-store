@@ -44,7 +44,15 @@ function toast(msg){let t=document.getElementById("toast");if(!t){t=document.cre
 function injectHeader(){
   const el=document.getElementById("siteHeader");if(!el)return;
   el.innerHTML=`<div class="container nav">
-    <a href="index.html" class="logo brand-logo" aria-label="ZD Global home"><span class="brand-image"><img class="brand-image-symbol" src="assets/img/branding/zd-logo-symbol.png" alt=""><img class="brand-image-wordmark" src="assets/img/branding/zd-logo-wordmark.png" alt=""></span></a>
+    <a href="index.html" class="logo brand-logo" aria-label="ZD Global home"><span class="brand-image"><svg class="brand-draw-symbol" viewBox="0 0 390 310" aria-hidden="true" focusable="false">
+      <defs><mask id="brand-line-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="310">
+        <path class="brand-trace trace-d" pathLength="1" d="M35 90 H285 C370 90 370 215 285 215 H30 M75 90 V215" />
+        <path class="brand-trace trace-z" pathLength="1" d="M75 50 V30 H265 L75 275 H268 V250" />
+        <circle class="brand-star-reveal" cx="265" cy="154" r="28" />
+      </mask></defs>
+      <image href="assets/img/branding/zd-logo-symbol.png" width="390" height="310" mask="url(#brand-line-mask)" />
+      <image class="brand-symbol-finish" href="assets/img/branding/zd-logo-symbol.png" width="390" height="310" />
+    </svg><img class="brand-image-wordmark" src="assets/img/branding/zd-logo-wordmark.png" alt=""></span></a>
     <nav class="nav-links">
       <a href="products.html">Shop</a>
       <a href="wholesale.html">Wholesale</a>
