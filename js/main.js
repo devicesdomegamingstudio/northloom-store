@@ -64,18 +64,20 @@ function injectHeader(){
     <select class="curr-select" onchange="setCurrency(this.value)" title="Currency" aria-label="Currency">
       ${Object.keys(STORE.rates).map(c=>`<option value="${c}" ${c===getCurrency()?"selected":""}>${c}</option>`).join("")}
     </select>
-    <a class="icon-btn" href="cart.html" title="Cart" aria-label="Shopping cart">🛒 <span id="cartCount" class="cart-count" style="display:none">0</span></a>
+    <a class="icon-btn" href="cart.html" title="Cart" aria-label="Shopping cart"><svg class="cart-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h2l2.1 11.2a2 2 0 0 0 2 1.6h6.9a2 2 0 0 0 2-1.5L20 9H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 22h.01M16 22h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> <span id="cartCount" class="cart-count" style="display:none">0</span></a>
     <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-controls="siteNavigation" aria-expanded="false">☰</button>
   </div>`;
   const toggle=el.querySelector('.mobile-menu-toggle'), nav=el.querySelector('#siteNavigation');
   toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');nav.classList.toggle('mobile-open',open);});
+  document.addEventListener('click',event=>{if(!nav.classList.contains('mobile-open')||el.contains(event.target))return;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');nav.classList.remove('mobile-open');});
+  document.addEventListener('keydown',event=>{if(event.key!=='Escape'||!nav.classList.contains('mobile-open'))return;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');nav.classList.remove('mobile-open');toggle.focus();});
 }
 function injectFooter(){
   const el=document.getElementById("siteFooter");if(!el)return;
   el.innerHTML=`<div class="container"><div class="foot-grid">
     <div><div class="logo" style="color:#fff">ZD <span style="color:var(--brand)">GLOBAL</span></div>
       <p style="margin:12px 0;max-width:300px;font-size:14px">${STORE.tagline}. Based in the UAE, reaching wardrobes worldwide.</p>
-      <p style="font-size:14px">✉️ ${STORE.email}<br>💬 <a href="${STORE.waLink()}" target="_blank">WhatsApp: +${STORE.whatsapp}</a><br>💬 <a href="https://wa.me/${STORE.whatsappSecond}" target="_blank" rel="noopener">WhatsApp: +${STORE.whatsappSecond}</a></p></div>
+      <p class="footer-contact"><a class="footer-contact-link" href="mailto:${STORE.email}">Email: ${STORE.email}</a><br><a class="footer-contact-link" href="${STORE.waLink()}" target="_blank" rel="noopener">WhatsApp: +${STORE.whatsapp}</a><br><a class="footer-contact-link" href="https://wa.me/${STORE.whatsappSecond}" target="_blank" rel="noopener">WhatsApp: +${STORE.whatsappSecond}</a></p></div>
     <div><h4>Shop</h4><a href="products.html">All Products</a><a href="wholesale.html">Wholesale / Bulk</a><a href="products.html">T-Shirts</a><a href="products.html">Trousers</a></div>
     <div><h4>Partner</h4><a href="reseller.html">Sell With Us</a><a href="request.html">Request an Item</a><a href="about.html">Size Guide</a><a href="about.html">FAQ</a></div>
     <div><h4>Company</h4><a href="about.html">About Us</a><a href="about.html#delivery">Delivery Information</a><a href="about.html">Returns</a><a href="about.html">Contact</a></div>

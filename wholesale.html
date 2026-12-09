@@ -5,7 +5,7 @@
 <title>Wholesale — ZD Global</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 <header class="site"><div id="siteHeader"></div></header>
@@ -17,17 +17,17 @@
 </section>
 <section>
   <div class="container">
-    <div class="sec-head"><div><h2>Wholesale Prices</h2><p>Min ${STORE.wholesaleMin} pieces per style · retail vs bulk</p></div></div>
+    <div class="sec-head"><div><h2>Wholesale Prices</h2><p>Min 10 pieces per style · retail vs bulk</p></div></div>
     <div class="grid" id="wsGrid"></div>
     <div class="banner" style="margin-top:26px">
       <h3 style="margin:0 0 8px">📦 Need a custom bulk order?</h3>
       <p style="color:var(--muted);margin:0 0 14px">Private label, custom colors, screen/DTG printing — tell us your quantity and we'll quote.</p>
-      <a class="btn" href="${STORE.waLink()}?text=${encodeURIComponent('Hi, I need a wholesale quote. Quantity: ___ Style: ___')}" target="_blank">💬 Get a quote on WhatsApp</a>
+      <a class="btn" href="https://wa.me/923006114899?text=Hi%2C%20I%20need%20a%20wholesale%20quote.%20Quantity%3A%20___%20Style%3A%20___" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
     </div>
   </div>
 </section>
 <footer class="site"><div id="siteFooter"></div></footer>
-<script src="js/data.js?v=32"></script><script src="js/main.js?v=14"></script>
+<script src="js/data.js?v=32"></script><script src="js/main.js?v=15"></script>
 <script>
   document.getElementById("wsGrid").innerHTML=PRODUCTS.map(p=>`
     <div class="card">

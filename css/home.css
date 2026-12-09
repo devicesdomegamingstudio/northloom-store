@@ -103,7 +103,8 @@
  .shop-shortcuts{justify-content:flex-start;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
  .shop-shortcuts a{flex:none}
  .hero-copy h1{overflow-wrap:anywhere}
- .tile-color h3{font-size:clamp(30px,9vw,42px);overflow-wrap:anywhere}
+ .tile-color h3{font-size:clamp(28px,8.2vw,34px);letter-spacing:-1px;overflow-wrap:anywhere}
+ .tile-color h3 br{display:inline!important}
  .category-scroller{touch-action:pan-x;-webkit-overflow-scrolling:touch}
  .whatsapp-float{font-size:0;gap:0;padding:9px;width:46px;height:46px;justify-content:center}
  .whatsapp-float span{font-size:20px}

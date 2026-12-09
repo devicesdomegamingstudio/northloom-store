@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkout — ZD Global</title>
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 <header class="site"><div id="siteHeader"></div></header>
@@ -20,28 +20,28 @@
         <div class="notice">🚚 UAE delivery costs 30 AED, including delivery to your UAE cargo agent. For destinations outside the UAE, your cargo agent arranges onward delivery and you pay their charges separately. Provide your UAE delivery address or cargo agent details below.</div>
 
         <h3>Contact</h3>
-        <div class="field"><label>Full name</label><input required name="name" placeholder="John Smith"></div>
+        <div class="field"><label>Full name</label><input required name="name" placeholder="John Smith" autocomplete="name" enterkeyhint="next"></div>
         <div class="field row2">
-          <div><label>Email</label><input required type="email" name="email" placeholder="you@email.com"></div>
-          <div><label>Phone / WhatsApp</label><input required name="phone" placeholder="+1 555 123 4567"></div>
+          <div><label>Email</label><input required type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" enterkeyhint="next"></div>
+          <div><label>Phone / WhatsApp</label><input required name="phone" type="tel" placeholder="+971 54 000 0000" autocomplete="tel" inputmode="tel" enterkeyhint="next"></div>
         </div>
 
         <h3 style="margin-top:8px">UAE delivery address / cargo agent</h3>
-        <div class="field"><label>Address</label><input required name="addr" placeholder="123 Street Name"></div>
+        <div class="field"><label>Address</label><input required name="addr" placeholder="123 Street Name" autocomplete="street-address" enterkeyhint="next"></div>
         <div class="field row2">
-          <div><label>City</label><input required name="city" placeholder="Dubai"></div>
-          <div><label>Postal code</label><input name="zip" placeholder="EC1A 1BB"></div>
+          <div><label>City</label><input required name="city" placeholder="Dubai" autocomplete="address-level2" enterkeyhint="next"></div>
+          <div><label>Postal code</label><input name="zip" placeholder="00000" autocomplete="postal-code" inputmode="text" enterkeyhint="next"></div>
         </div>
         <div class="field row2">
           <div><label>Country</label>
-            <select name="country" required>
+            <select name="country" required autocomplete="country-name">
               <option value="">Select…</option>
               <option>United States</option><option>United Kingdom</option><option>United Arab Emirates</option>
               <option>Saudi Arabia</option><option>Germany</option><option>France</option><option>Canada</option>
               <option>Australia</option><option>Pakistan</option><option>Other</option>
             </select>
           </div>
-          <div><label>State / Province</label><input name="state" placeholder="e.g. Texas / Dubai"></div>
+          <div><label>State / Province</label><input name="state" placeholder="e.g. Dubai / Sharjah" autocomplete="address-level1" enterkeyhint="done"></div>
         </div>
 
         <button class="btn block" type="submit">Continue on WhatsApp</button>
@@ -56,7 +56,7 @@
 <footer class="site"><div id="siteFooter"></div></footer>
 
 <script src="js/data.js?v=32"></script>
-<script src="js/main.js?v=14"></script>
+<script src="js/main.js?v=15"></script>
 <script>
 
   function drawSummary(){
