@@ -52,3 +52,9 @@
 .home .nav .brand-initials{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:37px;letter-spacing:-4px;color:#007f88;text-shadow:2px 2px 0 #8bf2d1}
 @media(max-width:480px){.home .nav .brand-initials{font-size:31px}}
 .home .nav .brand-initials{font-family:'Archivo Black',sans-serif;font-style:normal;font-weight:900;letter-spacing:-2px}
+
+/* Four-second fashion and lifestyle motion clip */
+.hero-photo>video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center}
+.hero-motion-toggle{position:relative;z-index:4;align-self:flex-start;margin-top:18px;padding:8px 12px;border:1px solid #281057;border-radius:30px;background:#fff3bd;color:#281057;font:800 9px Manrope,sans-serif;letter-spacing:.6px;cursor:pointer}
+.hero-motion-toggle:hover{background:#d9ff42}
+@media(max-width:800px){.hero-photo>video{object-position:50% center}}
