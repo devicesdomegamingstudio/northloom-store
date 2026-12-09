@@ -98,6 +98,18 @@ const PRODUCTS = [
     aiViews:[{label:"Front · AI-enhanced",src:"assets/img/viessmann-long-studio.jpg"},{label:"Side · AI illustration",src:"assets/img/viessmann-long-side-fixed.jpg"},{label:"Back · AI illustration",src:"assets/img/viessmann-long-back-ai.jpg"}], frames:[], video:""
   },
   {
+    id:"pepco-mens-printed-half-sleeve-tshirt", shopCategories:["mens-short-sleeve"], group:"Apparel", category:"T-Shirts",
+    name:"Pepco Men’s Printed Half Sleeve T-Shirt", price:12/3.67, wholesale:7/3.67, minWholesale:10,
+    rating:null, reviews:0, badge:"Bulk Available", stock:2570, brandNote:"Pepco",
+    colors:["Black · Brave","Blue · Deserts"], sizes:["M","L","XL","XXL"],
+    desc:"Men’s printed half sleeve T-shirts. Brand supplied: Pepco. The pictured hang tag says Pepco Men; the black shirt’s neck label reads Alphar One. Stock: 2,570 pieces, two pictured colours/designs. Confirm size and design availability.",
+    image:"assets/img/pepco/black-clean-original.jpg", imageBg:"#f3f1ec", cardImage:"assets/img/pepco/black-model.jpg", mainImage:"assets/img/pepco/black-model.jpg",
+    mainImages:{"Black · Brave":"assets/img/pepco/black-model.jpg","Blue · Deserts":"assets/img/pepco/blue-model.jpg"},
+    galleryNote:"Cleaned originals use the real product photos; wrinkles remain. AI-ironed and model images are approximations and may change print or details. Open unedited photos to verify. The photographed tag prices are not our selling prices.",
+    gallery:[{label:"Black · cleaned original",src:"assets/img/pepco/black-clean-original.jpg",original:"assets/img/pepco/black-original.jpg"},{label:"Blue · cleaned original",src:"assets/img/pepco/blue-clean-original.jpg",original:"assets/img/pepco/blue-original.jpg"},{label:"Black · AI-ironed",src:"assets/img/pepco/black-ironed.jpg",original:"assets/img/pepco/black-original.jpg"},{label:"Blue · AI-ironed",src:"assets/img/pepco/blue-ironed.jpg",original:"assets/img/pepco/blue-original.jpg"},{label:"Black label · original",src:"assets/img/pepco/tag-original.jpg",original:"assets/img/pepco/tag-original.jpg"}],
+    aiViewsByColor:{"Black · Brave":[{label:"Front · cleaned original",src:"assets/img/pepco/black-clean-original.jpg"},{label:"Side · AI estimate",src:"assets/img/pepco/black-side.jpg"},{label:"Back · AI estimate",src:"assets/img/pepco/black-back.jpg"}],"Blue · Deserts":[{label:"Front · cleaned original",src:"assets/img/pepco/blue-clean-original.jpg"},{label:"Side · AI estimate",src:"assets/img/pepco/blue-side.jpg"},{label:"Back · AI estimate",src:"assets/img/pepco/blue-back.jpg"}]}, frames:[], video:""
+  },
+  {
     id:"moin-mens-half-sleeve-tshirt", shopCategories:["mens-short-sleeve"], group:"Apparel", category:"T-Shirts",
     name:"Moin Men’s Half Sleeve T-Shirt", price:13/3.67, wholesale:7/3.67, minWholesale:10,
     rating:null, reviews:0, badge:"Bulk Available", stock:610, brandNote:"Moin",
