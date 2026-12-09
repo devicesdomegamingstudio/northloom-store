@@ -196,3 +196,15 @@ footer a:hover{color:var(--brand)}
 @keyframes brand-spark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(35deg) scale(1.25)}}
 @media(max-width:480px){.nav .brand-logo{gap:7px}.nav .brand-mark{width:43px;height:39px;font-size:19px}.nav .brand-name{font-size:18px}.nav .brand-name small{font-size:6px;letter-spacing:.7px}}
 @media(prefers-reduced-motion:reduce){.nav .brand-mark i{animation:none}.nav .brand-logo,.nav .brand-mark{transition:none}}
+
+/* A distinctive editorial wordmark, designed for the compact navigation. */
+.nav .brand-logo{display:inline-flex;align-items:center;line-height:1;transition:transform .25s ease}
+.nav .brand-logo:hover{transform:translateY(-2px)}
+.nav .brand-wordmark{position:relative;display:grid;grid-template-columns:auto auto;column-gap:5px;align-items:baseline;color:#27104f;white-space:nowrap}
+.nav .brand-initials{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:36px;letter-spacing:-4px;color:#7022d1}
+.nav .brand-global{font-family:Arial,sans-serif;font-weight:900;font-size:19px;letter-spacing:-1.1px;color:#27104f}
+.nav .brand-dot{color:#f23572;font-size:25px}
+.nav .brand-wordmark small{grid-column:1/-1;margin-top:3px;padding-left:3px;font:800 7px/1 system-ui,sans-serif;letter-spacing:2px;color:#a91960}
+.nav .brand-orbit{position:absolute;top:-8px;right:-9px;font-size:13px;color:#f23572;animation:brand-spark 3s ease-in-out infinite}
+@media(max-width:480px){.nav .brand-initials{font-size:30px}.nav .brand-global{font-size:16px}.nav .brand-dot{font-size:20px}.nav .brand-wordmark small{font-size:6px;letter-spacing:1.5px}}
+@media(prefers-reduced-motion:reduce){.nav .brand-orbit{animation:none}}
