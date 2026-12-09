@@ -86,3 +86,9 @@
  .hero-photo>.fashion-animation{max-width:540px;max-height:none}
 }
 @media(max-width:480px){.hero-copy{padding:38px 6% 34px}.hero-copy h1{font-size:clamp(42px,10vw,52px)}.hero-photo{padding:18px 6%}.hero-actions{flex-direction:row}}
+/* Once each garment has landed, a gentle continuous sway keeps the display alive. */
+.garment-sway{transform-box:fill-box;transform-origin:50% 0;animation:garment-sway 3s ease-in-out infinite;animation-fill-mode:both}
+.sway-one{animation-delay:1.35s}.sway-two{animation-delay:2.35s}.sway-three{animation-delay:3.35s}
+@keyframes garment-sway{0%,100%{transform:rotate(0)}25%{transform:rotate(1.5deg)}75%{transform:rotate(-1.5deg)}}
+.fashion-animation.motion-paused .garment-sway{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.garment-sway{animation:none}}
