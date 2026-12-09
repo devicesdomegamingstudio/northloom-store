@@ -11,7 +11,7 @@
 const STORE = {
   name: "ZD Global",
   tagline: "Premium Apparel & Lifestyle, Based in the UAE",
-  email: "hello@northloom.com",
+  email: "zdglobalofficial@gmail.com",
   whatsapp: "923006114899",
   whatsappSecond: "971547580781",
   waLink: function(){ return "https://wa.me/" + this.whatsapp; },
