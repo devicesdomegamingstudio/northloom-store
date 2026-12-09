@@ -98,6 +98,18 @@ const PRODUCTS = [
     aiViews:[{label:"Front · AI-enhanced",src:"assets/img/viessmann-long-studio.jpg"},{label:"Side · AI illustration",src:"assets/img/viessmann-long-side-fixed.jpg"},{label:"Back · AI illustration",src:"assets/img/viessmann-long-back-ai.jpg"}], frames:[], video:""
   },
   {
+    id:"moin-mens-half-sleeve-tshirt", shopCategories:["mens-short-sleeve"], group:"Apparel", category:"T-Shirts",
+    name:"Moin Men’s Half Sleeve T-Shirt", price:13/3.67, wholesale:7/3.67, minWholesale:10,
+    rating:null, reviews:0, badge:"Bulk Available", stock:610, brandNote:"Moin",
+    colors:["Orange","Green"], sizes:["M","L","XL","XXL"],
+    desc:"Men’s half sleeve T-shirt. Brand as supplied: Moin. Stock: 610 pieces; 3 colours reported. Orange and green are pictured; please ask about the third colour and availability.",
+    image:"assets/img/moin/orange-clean.jpg", imageBg:"#f3f1ec", cardImage:"assets/img/moin/orange-model.jpg", mainImage:"assets/img/moin/orange-model.jpg",
+    mainImages:{Orange:"assets/img/moin/orange-model.jpg",Green:"assets/img/moin/green-model.jpg"},
+    galleryNote:"AI-enhanced images and model visualizations are approximations; colours, print and details can differ. Open the original photos for accurate front views.",
+    gallery:[{label:"Orange · original photo",src:"assets/img/moin/orange-original.jpg",original:"assets/img/moin/orange-original.jpg"},{label:"Green · original photo",src:"assets/img/moin/green-original.jpg",original:"assets/img/moin/green-original.jpg"},{label:"Orange · AI-enhanced",src:"assets/img/moin/orange-clean.jpg",original:"assets/img/moin/orange-original.jpg"},{label:"Green · AI-enhanced",src:"assets/img/moin/green-clean.jpg",original:"assets/img/moin/green-original.jpg"}],
+    aiViewsByColor:{Orange:[{label:"Front · original photo",src:"assets/img/moin/orange-original.jpg"},{label:"Side · AI estimate",src:"assets/img/moin/orange-side.jpg"},{label:"Back · AI estimate",src:"assets/img/moin/orange-back.jpg"}],Green:[{label:"Front · original photo",src:"assets/img/moin/green-original.jpg"},{label:"Side · AI estimate",src:"assets/img/moin/green-side.jpg"},{label:"Back · AI estimate",src:"assets/img/moin/green-back.jpg"}]}, frames:[], video:""
+  },
+  {
     id:"livergy-half-sleeve-polo", shopCategories:["mens-polo","mens-short-polo"], group:"Apparel", category:"Polo Shirts",
     name:"Men’s Half Sleeve Polo", price:13/3.67, wholesale:8/3.67, minWholesale:10,
     rating:null, reviews:0, badge:"Bulk Available", stock:596, brandNote:"Livergy",
