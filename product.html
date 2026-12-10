@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ZD Global product: retail and wholesale prices in AED, colours and sizes, AI-ironed photos and AI model estimates, WhatsApp ordering. UAE delivery 30 AED.">
+<meta name="theme-color" content="#291253">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZD Global">
+<meta property="og:title" content="Product — ZD Global">
+<meta property="og:description" content="ZD Global product: retail and wholesale prices in AED, colours and sizes, AI-ironed photos and AI model estimates, WhatsApp ordering. UAE delivery 30 AED.">
+<meta property="og:url" content="https://zd-global-store.vercel.app/product.html">
+<meta property="og:image" content="https://zd-global-store.vercel.app/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Product — ZD Global">
+<meta name="twitter:description" content="ZD Global product: retail and wholesale prices in AED, colours and sizes, AI-ironed photos and AI model estimates, WhatsApp ordering. UAE delivery 30 AED.">
+<meta name="twitter:image" content="https://zd-global-store.vercel.app/assets/img/og-cover.jpg">
 <title>Product — ZD Global</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -16,6 +29,12 @@
 <script>
   const id=new URLSearchParams(location.search).get("id");
   const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
+  document.title=p.name+" — ZD Global";
+  const _md=document.querySelector('meta[name="description"]');if(_md)_md.setAttribute("content",(p.desc||p.name)+" UAE delivery 30 AED.");
+  if(id){const _c=document.createElement("link");_c.rel="canonical";_c.href="https://zd-global-store.vercel.app/product.html?id="+encodeURIComponent(id);document.head.appendChild(_c);
+    const _og=document.querySelector('meta[property="og:url"]');if(_og)_og.setAttribute("content",_c.href);
+    const _ogt=document.querySelector('meta[property="og:title"]');if(_ogt)_ogt.setAttribute("content",p.name+" — ZD Global");
+    const _ogd=document.querySelector('meta[property="og:description"]');if(_ogd)_ogd.setAttribute("content",p.desc||p.name);}
   let sel={size:p.sizes[1]||p.sizes[0],color:p.colors[0],qty:1,mode:"retail"};
   window._FRAMES_=[];
   function priceNow(){return sel.mode==="wholesale"?p.wholesale:p.price;}
