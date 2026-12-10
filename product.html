@@ -35,6 +35,11 @@
     const _og=document.querySelector('meta[property="og:url"]');if(_og)_og.setAttribute("content",_c.href);
     const _ogt=document.querySelector('meta[property="og:title"]');if(_ogt)_ogt.setAttribute("content",p.name+" — ZD Global");
     const _ogd=document.querySelector('meta[property="og:description"]');if(_ogd)_ogd.setAttribute("content",p.desc||p.name);}
+  try{
+    const imgUrl=(p.cardImage||p.image||"").startsWith("http")?(p.cardImage||p.image):new URL(p.cardImage||p.image||"assets/img/og-cover.jpg",location.href).href;
+    const ld={"@context":"https://schema.org","@type":"Product",name:p.name,description:(p.desc||p.name),image:imgUrl,brand:{"@type":"Brand",name:(p.brandNote||"ZD Global")},offers:{"@type":"Offer",priceCurrency:"AED",price:String(Math.round(p.price*3.67)),availability:"https://schema.org/InStock",url:location.href}};
+    const _s=document.createElement("script");_s.type="application/ld+json";_s.textContent=JSON.stringify(ld);document.head.appendChild(_s);
+  }catch(e){}
   let sel={size:p.sizes[1]||p.sizes[0],color:p.colors[0],qty:1,mode:"retail"};
   window._FRAMES_=[];
   function priceNow(){return sel.mode==="wholesale"?p.wholesale:p.price;}
