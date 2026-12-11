@@ -18,7 +18,7 @@ const STORE = {
   baseCurrency: "USD",
   rates: { USD:1, GBP:0.79, EUR:0.92, AED:3.67, PKR:278 },
   symbols: { USD:"$", GBP:"£", EUR:"€", AED:"AED ", PKR:"Rs " },
-  groups: ["Apparel", "Caps", "Jewelry", "Makeup"],
+  groups: ["Apparel", "Caps", "Jewelry", "Makeup", "Digital Designs"],
   uaeDelivery: 30/3.67,
   wholesaleMin: 10
 };
@@ -41,7 +41,8 @@ const SHOP_CATEGORIES = [
   {id:"baby-boys-tshirts", name:"Baby Boys’ T-Shirts"},
   {id:"mens-trousers", name:"Men’s Trousers"},
   {id:"canopy-cover", name:"Canopy Covers"},
-  {id:"ladies-polo", name:"Ladies’ Polo Shirts"}
+  {id:"ladies-polo", name:"Ladies’ Polo Shirts"},
+  {id:"digital-designs", name:"Digital Designs"}
 ];
 
 const PRODUCTS = [
@@ -199,6 +200,84 @@ const PRODUCTS = [
     aiViewsByColor:{"Pink":[{label:"Front · AI model",src:"assets/img/crop-tops/model-pink.jpg"},{label:"Side · AI estimate",src:"assets/img/crop-tops/view-pink-side.jpg"},{label:"Back · AI estimate",src:"assets/img/crop-tops/view-pink-back.jpg"}],"Black":[{label:"Front · AI model",src:"assets/img/crop-tops/model-black.jpg"},{label:"Side · AI estimate",src:"assets/img/crop-tops/view-black-side.jpg"},{label:"Back · AI estimate",src:"assets/img/crop-tops/view-black-back.jpg"}],"Grey Marl":[{label:"Front · AI model",src:"assets/img/crop-tops/model-grey-marl.jpg"},{label:"Side · AI estimate",src:"assets/img/crop-tops/view-grey-marl-side.jpg"},{label:"Back · AI estimate",src:"assets/img/crop-tops/view-grey-marl-back.jpg"}]},
     framesByColor:{"Pink":["assets/img/crop-tops/model-pink.jpg","assets/img/crop-tops/view-pink-side.jpg","assets/img/crop-tops/view-pink-back.jpg"],"Black":["assets/img/crop-tops/model-black.jpg","assets/img/crop-tops/view-black-side.jpg","assets/img/crop-tops/view-black-back.jpg"],"Grey Marl":["assets/img/crop-tops/model-grey-marl.jpg","assets/img/crop-tops/view-grey-marl-side.jpg","assets/img/crop-tops/view-grey-marl-back.jpg"]},
     missingViewsNote:"Approximate AI frames, not a continuous 360° spin. AI model images are estimates. Lavender has no supplied photo yet — ask on WhatsApp for availability.",
+    frames:[], video:""
+  },
+  /* ---- DIGITAL DESIGN SERVICES (files only; no physical printing/shipping) ---- */
+  {
+    id:"digital-tshirt-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
+    name:"Custom T-Shirt Design (Digital File)", price:60/3.67, wholesale:60/3.67, minWholesale:1,
+    rating:null, reviews:0, badge:"Digital Only", stock:9999,
+    colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI)"],
+    desc:"Custom T-shirt designs made to your brief — front, back or all-over print. We deliver print-ready digital artwork (PNG/PDF, vector on request) via WhatsApp or email. Digital files only — physical printing, garments and shipping are NOT included. Confirm layout, colours, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
+    image:"assets/img/digital-designs/tshirt-mockup.jpg", imageBg:"#f4f1ea",
+    gallery:[{label:"Sample design · AI mock-up (illustrative)",src:"assets/img/digital-designs/tshirt-mockup.jpg",original:"assets/img/digital-designs/tshirt-mockup.jpg"}],
+    galleryNote:"Sample artwork is AI-illustrative; the final design is made to your brief. Delivered digitally via WhatsApp/email — physical printing and shipping are not included.",
+    frames:[], video:""
+  },
+  {
+    id:"digital-jersey-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
+    name:"Custom Polo / Jersey Design (Digital File)", price:80/3.67, wholesale:80/3.67, minWholesale:1,
+    rating:null, reviews:0, badge:"Digital Only", stock:9999,
+    colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI)"],
+    desc:"Custom polo and team jersey designs — stripes, gradients, numbers, crest and sponsor placements. Print-ready digital artwork delivered via WhatsApp or email. Digital files only — physical printing, garments and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
+    image:"assets/img/digital-designs/jersey-mockup.jpg", imageBg:"#eef0f2",
+    gallery:[{label:"Sample design · AI mock-up (illustrative)",src:"assets/img/digital-designs/jersey-mockup.jpg",original:"assets/img/digital-designs/jersey-mockup.jpg"}],
+    galleryNote:"Sample artwork is AI-illustrative; the final design is made to your brief. Delivered digitally via WhatsApp/email — physical printing and shipping are not included.",
+    frames:[], video:""
+  },
+  {
+    id:"digital-trouser-print-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
+    name:"Trouser / All-Over Print Design (Digital File)", price:70/3.67, wholesale:70/3.67, minWholesale:1,
+    rating:null, reviews:0, badge:"Digital Only", stock:9999,
+    colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI)"],
+    desc:"Custom all-over print designs for trousers, joggers and shorts — abstract, floral, geometric and themed patterns. Seamless tile-ready digital artwork delivered via WhatsApp or email. Digital files only — physical printing, garments and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
+    image:"assets/img/digital-designs/trouser-print-mockup.jpg", imageBg:"#f1ece6",
+    gallery:[{label:"Sample design · AI mock-up (illustrative)",src:"assets/img/digital-designs/trouser-print-mockup.jpg",original:"assets/img/digital-designs/trouser-print-mockup.jpg"}],
+    galleryNote:"Sample artwork is AI-illustrative; the final design is made to your brief. Delivered digitally via WhatsApp/email — physical printing and shipping are not included.",
+    frames:[], video:""
+  },
+  {
+    id:"digital-mug-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
+    name:"Mug Print Design (Digital File)", price:40/3.67, wholesale:40/3.67, minWholesale:1,
+    rating:null, reviews:0, badge:"Digital Only", stock:9999,
+    colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF)"],
+    desc:"Custom mug artwork — illustrations, quotes, photos and full-wrap sublimation-ready designs. Digital files delivered via WhatsApp or email. Digital files only — physical mug printing and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
+    image:"assets/img/digital-designs/mug-mockup.jpg", imageBg:"#f2f4f0",
+    gallery:[{label:"Sample design · AI mock-up (illustrative)",src:"assets/img/digital-designs/mug-mockup.jpg",original:"assets/img/digital-designs/mug-mockup.jpg"}],
+    galleryNote:"Sample artwork is AI-illustrative; the final design is made to your brief. Delivered digitally via WhatsApp/email — physical printing and shipping are not included.",
+    frames:[], video:""
+  },
+  {
+    id:"digital-cap-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
+    name:"Cap / Embroidery Design (Digital File)", price:50/3.67, wholesale:50/3.67, minWholesale:1,
+    rating:null, reviews:0, badge:"Digital Only", stock:9999,
+    colors:["Custom — your choice"], sizes:["Digital file (PNG/dst-ready artwork)"],
+    desc:"Custom cap and embroidery artwork — logos, patches and emblems sized for caps and chest logos. Digital artwork delivered via WhatsApp or email (embroidery-digitized files on request). Digital files only — physical embroidery, caps and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
+    image:"assets/img/digital-designs/cap-mockup.jpg", imageBg:"#e9e9ee",
+    gallery:[{label:"Sample design · AI mock-up (illustrative)",src:"assets/img/digital-designs/cap-mockup.jpg",original:"assets/img/digital-designs/cap-mockup.jpg"}],
+    galleryNote:"Sample artwork is AI-illustrative; the final design is made to your brief. Delivered digitally via WhatsApp/email — physical embroidery and shipping are not included.",
+    frames:[], video:""
+  },
+  {
+    id:"digital-logo-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
+    name:"Logo Design (Digital File)", price:150/3.67, wholesale:150/3.67, minWholesale:1,
+    rating:null, reviews:0, badge:"Digital Only", stock:9999,
+    colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI/SVG)"],
+    desc:"Custom logo design for your brand — icon, wordmark, colour palette and usage versions. Delivered as digital files (PNG/PDF/AI/SVG) via WhatsApp or email. Digital files only — no physical print, signage or shipping included. Confirm style, number of revisions, delivery time and price on WhatsApp. Sample presentation shown is AI-illustrative.",
+    image:"assets/img/digital-designs/logo-mockup.jpg", imageBg:"#f5f2ec",
+    gallery:[{label:"Sample presentation · AI mock-up (illustrative)",src:"assets/img/digital-designs/logo-mockup.jpg",original:"assets/img/digital-designs/logo-mockup.jpg"}],
+    galleryNote:"Sample presentation is AI-illustrative; your logo is designed to your brief. Delivered digitally via WhatsApp/email — physical print and shipping are not included.",
+    frames:[], video:""
+  },
+  {
+    id:"digital-label-tag-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
+    name:"Clothing Label & Tag Design (Digital File)", price:50/3.67, wholesale:50/3.67, minWholesale:1,
+    rating:null, reviews:0, badge:"Digital Only", stock:9999,
+    colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI)"],
+    desc:"Custom clothing hang-tag, woven-label and care-tag designs — layout, icon set, size and fabric notes. Print-ready digital artwork delivered via WhatsApp or email. Digital files only — physical printing, tags and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
+    image:"assets/img/digital-designs/label-mockup.jpg", imageBg:"#f3efe6",
+    gallery:[{label:"Sample design · AI mock-up (illustrative)",src:"assets/img/digital-designs/label-mockup.jpg",original:"assets/img/digital-designs/label-mockup.jpg"}],
+    galleryNote:"Sample artwork is AI-illustrative; the final design is made to your brief. Delivered digitally via WhatsApp/email — physical printing and shipping are not included.",
     frames:[], video:""
   }
 ];
