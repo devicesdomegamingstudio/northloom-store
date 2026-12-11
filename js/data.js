@@ -90,7 +90,7 @@ const PRODUCTS = [
   },
   {
     id:"viessmann-mens-full-sleeve-tshirt", shopCategories:["mens-long-sleeve"], group:"Apparel", category:"T-Shirts",
-    name:"Men’s Full Sleeve T-Shirt", price:15/3.67, wholesale:8/3.67, minWholesale:10,
+    name:"Men’s Full Sleeve T-Shirt", price:13/3.67, wholesale:8/3.67, minWholesale:10,
     rating:null, reviews:0, badge:"Bulk Available", stock:1045, brandNote:"Viessman",
     colors:["Black"], sizes:["S","M","L","XL","XXL"],
     desc:"Men’s full sleeve T-shirt. Brand as supplied: Viessman. Stock: 1,045 pieces; one colour available.",
