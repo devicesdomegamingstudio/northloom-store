@@ -205,7 +205,7 @@ const PRODUCTS = [
   /* ---- DIGITAL DESIGN SERVICES (files only; no physical printing/shipping) ---- */
   {
     id:"digital-tshirt-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
-    name:"Custom T-Shirt Design (Digital File)", price:60/3.67, wholesale:60/3.67, minWholesale:1,
+    name:"Custom T-Shirt Design (Digital File)", price:15/3.67, wholesale:15/3.67, minWholesale:1,
     rating:null, reviews:0, badge:"Digital Only", stock:9999,
     colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI)"],
     desc:"Custom T-shirt designs made to your brief — front, back or all-over print. We deliver print-ready digital artwork (PNG/PDF, vector on request) via WhatsApp or email. Digital files only — physical printing, garments and shipping are NOT included. Confirm layout, colours, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
@@ -216,7 +216,7 @@ const PRODUCTS = [
   },
   {
     id:"digital-jersey-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
-    name:"Custom Polo / Jersey Design (Digital File)", price:80/3.67, wholesale:80/3.67, minWholesale:1,
+    name:"Custom Polo / Jersey Design (Digital File)", price:18/3.67, wholesale:18/3.67, minWholesale:1,
     rating:null, reviews:0, badge:"Digital Only", stock:9999,
     colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI)"],
     desc:"Custom polo and team jersey designs — stripes, gradients, numbers, crest and sponsor placements. Print-ready digital artwork delivered via WhatsApp or email. Digital files only — physical printing, garments and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
@@ -227,7 +227,7 @@ const PRODUCTS = [
   },
   {
     id:"digital-trouser-print-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
-    name:"Trouser / All-Over Print Design (Digital File)", price:70/3.67, wholesale:70/3.67, minWholesale:1,
+    name:"Trouser / All-Over Print Design (Digital File)", price:16/3.67, wholesale:16/3.67, minWholesale:1,
     rating:null, reviews:0, badge:"Digital Only", stock:9999,
     colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI)"],
     desc:"Custom all-over print designs for trousers, joggers and shorts — abstract, floral, geometric and themed patterns. Seamless tile-ready digital artwork delivered via WhatsApp or email. Digital files only — physical printing, garments and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
@@ -238,7 +238,7 @@ const PRODUCTS = [
   },
   {
     id:"digital-mug-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
-    name:"Mug Print Design (Digital File)", price:40/3.67, wholesale:40/3.67, minWholesale:1,
+    name:"Mug Print Design (Digital File)", price:10/3.67, wholesale:10/3.67, minWholesale:1,
     rating:null, reviews:0, badge:"Digital Only", stock:9999,
     colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF)"],
     desc:"Custom mug artwork — illustrations, quotes, photos and full-wrap sublimation-ready designs. Digital files delivered via WhatsApp or email. Digital files only — physical mug printing and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
@@ -249,7 +249,7 @@ const PRODUCTS = [
   },
   {
     id:"digital-cap-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
-    name:"Cap / Embroidery Design (Digital File)", price:50/3.67, wholesale:50/3.67, minWholesale:1,
+    name:"Cap / Embroidery Design (Digital File)", price:12/3.67, wholesale:12/3.67, minWholesale:1,
     rating:null, reviews:0, badge:"Digital Only", stock:9999,
     colors:["Custom — your choice"], sizes:["Digital file (PNG/dst-ready artwork)"],
     desc:"Custom cap and embroidery artwork — logos, patches and emblems sized for caps and chest logos. Digital artwork delivered via WhatsApp or email (embroidery-digitized files on request). Digital files only — physical embroidery, caps and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
@@ -260,7 +260,7 @@ const PRODUCTS = [
   },
   {
     id:"digital-logo-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
-    name:"Logo Design (Digital File)", price:150/3.67, wholesale:150/3.67, minWholesale:1,
+    name:"Logo Design (Digital File)", price:20/3.67, wholesale:20/3.67, minWholesale:1,
     rating:null, reviews:0, badge:"Digital Only", stock:9999,
     colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI/SVG)"],
     desc:"Custom logo design for your brand — icon, wordmark, colour palette and usage versions. Delivered as digital files (PNG/PDF/AI/SVG) via WhatsApp or email. Digital files only — no physical print, signage or shipping included. Confirm style, number of revisions, delivery time and price on WhatsApp. Sample presentation shown is AI-illustrative.",
@@ -271,7 +271,7 @@ const PRODUCTS = [
   },
   {
     id:"digital-label-tag-design", shopCategories:["digital-designs"], group:"Digital Designs", category:"Digital Designs",
-    name:"Clothing Label & Tag Design (Digital File)", price:50/3.67, wholesale:50/3.67, minWholesale:1,
+    name:"Clothing Label & Tag Design (Digital File)", price:10/3.67, wholesale:10/3.67, minWholesale:1,
     rating:null, reviews:0, badge:"Digital Only", stock:9999,
     colors:["Custom — your choice"], sizes:["Digital file (PNG/PDF/AI)"],
     desc:"Custom clothing hang-tag, woven-label and care-tag designs — layout, icon set, size and fabric notes. Print-ready digital artwork delivered via WhatsApp or email. Digital files only — physical printing, tags and shipping are NOT included. Confirm layout, delivery time and price on WhatsApp. Sample artwork shown is AI-illustrative.",
